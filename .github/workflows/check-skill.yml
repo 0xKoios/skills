@@ -15,5 +15,5 @@ jobs:
       - name: Validate skills against the Agent Skills spec
         run: |
           for dir in skills/*/; do
-            uvx --from skills-ref agentskills validate "$dir"
+            uvx --from skills-ref==0.1.1 agentskills validate "$dir"
           done
