@@ -1,0 +1,24 @@
+# work-log config
+
+Template only. Setup (`workflows/setup.md`) copies this to `~/.config/work-log/config.md` (Windows: `%USERPROFILE%\.config\work-log\config.md`) and fills it in. Leave this file blank of secrets — it ships in a public repo.
+
+The agent has no memory between chats; this file is how it finds the log. Values marked `not set yet` are collected the first time something needs them.
+
+## Core (setup)
+
+- Log path: not set yet
+  (absolute path to the log file, e.g. `~/work-log/work-log.md`)
+- Sprint length (days): not set yet
+  (e.g. `14`; leave `not set yet` to group the log by month instead of sprint)
+- Sprint 1 start: not set yet
+  (`YYYY-MM-DD`, the start of sprint 1 as the team counts it — setup works it out from the current sprint's number and start; needed only with a sprint length)
+- Output language: English
+  (language for standups and other text meant for other people; log lines stay as typed)
+
+## Backfill sources (collected on first backfill)
+
+- Repos: not set yet
+  (absolute paths of local git repos to scan, comma-separated; `not set yet` → current repo)
+- ADO org: not set yet
+  (e.g. `https://dev.azure.com/contoso`; `not set yet` → `az devops configure` default)
+- ADO project: not set yet

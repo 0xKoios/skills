@@ -9,6 +9,7 @@ Works with Cursor, Claude Code, Copilot, Codex, Gemini CLI, and other [Agent Ski
 Needs [Node.js](https://nodejs.org/) 22.20+.
 
 ```bash
+npx skills add 0xKoios/skills -s work-log -g
 npx skills add 0xKoios/skills -s brag-docs -g
 ```
 
@@ -18,7 +19,10 @@ Done when the agent lists the skill you installed. `-g` makes it available in ev
 
 | Skill | Reach for it when |
 |---|---|
-| [`brag-docs`](skills/brag-docs/) | Living brag document from what you type — `brag-setup`, `brag-capture`, `brag-backfill`, `brag-review`. Rewrites rough notes into action → result → evidence; generalizes entries for a personal store; preview before write. |
+| [`work-log`](skills/work-log/) | Todo list and short daily log in one markdown file, grouped by sprint and day, all from chat. Standup in one request; "where was I"; backfill forgotten days from git, GitHub and Azure DevOps. |
+| [`brag-docs`](skills/brag-docs/) | Brag document (`brag.md`) of action → result → evidence entries — `brag-summarize` (from a work log), `brag-capture`, `brag-backfill`, `brag-review` (STAR review pack). |
+
+Each works alone. Together, `work-log` is the raw daily record and `brag-docs` summarizes it into entries a sprint at a time.
 
 ## Edit a skill
 

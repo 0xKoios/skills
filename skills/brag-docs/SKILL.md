@@ -1,48 +1,65 @@
 ---
 name: brag-docs
 description: >-
-  Brag document. Use when the user finishes work and wants to note it, rewrite
-  what they did into an impact entry, backfill accomplishments for a time
-  range, or prep a performance review, self-review or promo packet from their
-  brag doc.
+  Brag document of impact entries (action → result → evidence). Use when the
+  user wants a sprint, month or quarter of their work log summarized into brag
+  entries, asks for something to be written as a brag entry, wants
+  accomplishments for a past period added to their brag doc, or is preparing
+  a performance review, self-review or promo packet.
 license: MIT
 ---
 
 # Brag docs
 
-Help one person maintain a **Brag document** — a durable record of accomplishments, written from what the user types. **Store** preferences live in **config**; the same skill fits markdown, Notion, or chat-only.
+Help one person keep a **Brag document**: a markdown file of accomplishments, each written as action → result → evidence, ready to read before a 1:1 or to reuse in a review or résumé.
 
 ## 1. Before anything else
 
-1. **Read config** — `~/.config/brag-docs/config.md` (Windows: `%USERPROFILE%\.config\brag-docs\config.md`). Missing → run **`brag-setup`** (`workflows/brag-setup.md`) first; guessing store or path writes to the wrong place. Values marked `not set yet` are collected the first time a workflow needs them.
+1. **Read config** — `~/.config/brag-docs/config.md` (Windows: `%USERPROFILE%\.config\brag-docs\config.md`). Missing → run **`brag-setup`** (`workflows/brag-setup.md`) first; never guess the brag path. Values marked `not set yet` are collected the first time a workflow needs them.
 2. **Open the matching workflow** (table below) and follow it. Rules in §2 bind every workflow.
 
 Done when config is in hand and the workflow file is open.
-
-User config stays on their machine. Credentials and tokens stay out of chat and out of the repo.
 
 ## 2. Rules
 
 | Rule | Criterion |
 |---|---|
-| **Typed input** | Every fact comes from what the user types in this chat or from their own **Store**. Ask the user; tickets, boards and repos stay unread. |
 | **Entry** | Draft **Entries** per `references/evidence-and-categories.md` (terms: `GLOSSARY.md`). |
-| **Personal store** | **Store owner** `personal` → generalize every draft per `references/personal-store.md` before preview. |
-| **Append-only** | Append to the configured **Store**; edit existing lines only when the user asks. |
-| **Preview** | Before any write: show drafts with evidence gaps; wait for explicit **yes**. Anything other than yes leaves the store unchanged. |
-| **Write footer** | After a write: what was appended, where, one next step. Chat-only: paste instructions only. |
+| **No invented numbers** | Numbers, names and links come from the user or from a source you read (log, commit, PR, work item). A missing one stays missing. |
+| **Confirm before writing** | Show the drafts, with evidence gaps labeled, and ask in plain words whether to save them. Any clear agreement counts; apply the user's edits first; a no leaves the file unchanged. |
+| **Append-only** | Append to the brag file; change existing lines only when the user asks. |
+| **Report** | After a write: one line saying what was added and under which heading, plus one next step. |
+| **Output language** | Write entries and review packs in `Output language` from config, whatever language the source notes are in. |
 
-## 3. Workflows
+## 3. The brag file
+
+```markdown
+# Brag Doc
+
+## Sprint 4
+<!-- summarized through 2026-12-23 -->
+- shipped | Added row-count checks against SSIS → 3/3 tables match → PR #18
+
+## 2026-11
+- collaboration | Paired with infra on image build → team can run bcp → (evidence needed)
+```
+
+- One `##` heading per sprint (`## Sprint N`, when entries come from a work log that uses sprints) or per month (`## YYYY-MM`, otherwise). Newest heading first; new entries go at the end of their heading.
+- `<!-- summarized through YYYY-MM-DD -->` sits right under a heading written by **brag-summarize**: the last log day already turned into entries.
+- Entries use the one-liner format from the evidence reference.
+- File missing at `Brag path` → create it with `# Brag Doc` on the first write.
+
+## 4. Workflows
 
 | When | Open |
 |---|---|
-| Set up brag docs; config missing; store preferences changed | `workflows/brag-setup.md` |
-| Just finished something; turn a rough note into **Entries** | `workflows/brag-capture.md` |
-| Backfill a time range from memory | `workflows/brag-backfill.md` |
+| Set up brag docs; config missing; path or language changed | `workflows/brag-setup.md` |
+| Summarize a sprint or date range of the work log into **Entries** | `workflows/brag-summarize.md` |
+| Turn something the user just described into **Entries** | `workflows/brag-capture.md` |
+| Add accomplishments for a past period from memory or git/GitHub/Azure DevOps | `workflows/brag-backfill.md` |
 | Prep a performance review, self-review or promo packet | `workflows/brag-review.md` |
 
-## 4. Reference
+## 5. Reference
 
 - Domain terms: `GLOSSARY.md`
 - When drafting **Entries**: `references/evidence-and-categories.md`
-- When **Store owner** is `personal`: `references/personal-store.md`

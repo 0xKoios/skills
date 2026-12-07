@@ -1,33 +1,38 @@
 # Workflow: brag-backfill
 
-Goal: reconstruct **Entries** for a past time range from the user's memory, then persist with **brag-capture**’s Preview and write gate. How: read config (`../SKILL.md` §1); draft with `../references/evidence-and-categories.md`.
+Goal: reconstruct **Entries** for a past period, then save them through **brag-capture**'s write gate. How: read config (`../SKILL.md` §1); draft with `../references/evidence-and-categories.md`. A work log already covering the period → use **brag-summarize** instead.
 
 ## Before work
 
-1. Read config. Missing → **`brag-setup`** first.
-2. **Time range** — confirm explicitly (e.g. "last week", "March 2026", "Q3"). Do not interview until the range is agreed.
-3. **Store** and target — same as capture; collect on first need (user may **skip** — field stays `not set yet`).
+1. Read config. Missing → **brag-setup** first.
+2. **Period** — agree it explicitly ("last week", "March 2026", "Q3"). Read no source and ask no interview question until it is agreed.
+
+## Sources (optional)
+
+Offer to look these up first; the user may decline. A CLI that is missing or not signed in → skip it and say so in one line.
+
+- **Git:** `git -C <repo> log --author="$(git -C <repo> config user.email)" --since="<start> 00:00" --until="<end> 23:59:59" --no-merges --date=short --pretty='%ad %h %s'` in repos the user names (default: current repo).
+- **GitHub:** `gh search prs --author @me --merged-at "<start>..<end>" --json number,title,repository,state,closedAt,url --limit 100`.
+- **Azure DevOps:** `az repos pr list --creator <user email> --status completed` and `az boards query --wiql` for work items assigned to the user and closed in the period, using the `az devops configure` defaults or an org/project the user gives.
+
+Show what was found as prompts for the interview, not as finished entries.
 
 ## Interview
 
-Walk the range in chunks the user can recall (week by week for a month, month by month for a quarter or longer). For each chunk, prompt with the categories in the evidence reference:
+Walk the period in chunks the user can recall (week by week for a month, month by month for a quarter or longer). For each chunk:
 
 - What shipped?
 - What broke that you fixed?
 - Who did you unblock, review for, or mentor?
 - What did you build or document that others use?
 
-The user may paste old notes, chat snippets or ticket titles; treat them as typed input. Stop a chunk when the user has nothing more. Prefer an honest gap over fluff — zero **Entries** for the range is a valid **done** (say so).
+The user may paste old notes, chat snippets or ticket titles. Stop a chunk when the user has nothing more. Prefer an honest gap over fluff — zero **Entries** for the period is a valid end (say so).
 
-## Draft and categorize
+## Draft and write
 
-1. Merge related answers into one accomplishment where they tell one story.
-2. Rewrite each per **Rewrite a rough note** in the evidence reference — evidence asked once, gaps marked.
-3. Assign a primary **category** when helpful — mainly for grouping in preview.
-4. **Store owner** `personal` → generalize per `../references/personal-store.md`.
+1. Merge related answers and source items into one accomplishment where they tell one story.
+2. Rewrite each per **Rewrite a rough note** — evidence asked once, gaps marked.
+3. Assign a primary **category** when helpful.
+4. Follow **Confirm and write** in `brag-capture.md`, with entries under the month (`## YYYY-MM`) each piece of work landed in.
 
-## Preview and write
-
-Follow **Preview and write** in `brag-capture.md` (same persist gate). Then write footer with count/range covered and suggest **`brag-capture`** right after the next finished piece of work.
-
-Done when that gate completes for the agreed range (including declined preview or zero entries).
+Done when that gate completes for the agreed period (including declined or zero entries).

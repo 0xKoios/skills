@@ -1,6 +1,6 @@
 # Evidence and categories
 
-Use when drafting **Entries** for **brag-capture**, **brag-backfill** or **brag-review**. An **Entry** is action → result → evidence (`../GLOSSARY.md`).
+Use when drafting **Entries** for **brag-capture**, **brag-backfill**, **brag-summarize** or **brag-review**. An **Entry** is action → result → evidence (`../GLOSSARY.md`).
 
 ## Rewrite a rough note
 
@@ -10,7 +10,7 @@ Users type activity ("fixed the login thing", "helped Ana with billing"). Turn i
 2. **Result** — who benefited or what changed. Ask if it is not in the note.
 3. **Evidence** — the strongest rung below the user can name.
 
-Keep the user's voice and scope. Numbers, names and links come only from the user; a missing one stays missing.
+Keep the user's voice and scope. Numbers, names and links come only from the user or from a source you read (work log, commit, PR, work item); a missing one stays missing.
 
 ## Evidence ladder
 
@@ -72,4 +72,4 @@ shipped | Reduced checkout API p99 latency → p99 from 820ms to 490ms over two 
 collaboration | Paired with design on onboarding flow → shipped revised wizard in staging → (evidence needed)
 ```
 
-In markdown files, workflows may use bullets or headings per year doc convention; the action → result → evidence contract still applies.
+In the brag file, entries are bullets under a sprint or month heading (`../SKILL.md` §3).
