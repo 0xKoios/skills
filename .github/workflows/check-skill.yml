@@ -11,3 +11,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check skill structure
         run: bash scripts/check-skill.sh
+      - uses: astral-sh/setup-uv@v10
+      - name: Validate skills against the Agent Skills spec
+        run: |
+          for dir in skills/*/; do
+            uvx --from skills-ref agentskills validate "$dir"
+          done
