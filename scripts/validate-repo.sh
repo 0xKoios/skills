@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Structure check: skill frontmatter, file references, one SKILL.md per folder.
-# Usage: scripts/check-skill.sh   (run from anywhere; exits 1 on any error)
+# Repo check: skill frontmatter, file references, one SKILL.md per folder, plugin manifests.
+# Usage: scripts/validate-repo.sh   (run from anywhere; exits 1 on any error)
 set -u
 cd "$(dirname "$0")/.."
 errors=0
@@ -61,4 +61,4 @@ if [ "$errors" -gt 0 ]; then
   echo "$errors error(s)"
   exit 1
 fi
-echo "OK: all skill checks passed"
+echo "OK: all repo checks passed"

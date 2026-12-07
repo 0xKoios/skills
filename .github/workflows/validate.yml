@@ -1,18 +1,18 @@
-name: Check skill
+name: Validate
 
 on:
   push:
   pull_request:
 
 jobs:
-  check:
+  skills-and-plugin:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check skill structure
-        run: bash scripts/check-skill.sh
+      - name: Repo structure and plugin manifests
+        run: bash scripts/validate-repo.sh
       - uses: astral-sh/setup-uv@v10.4.2
-      - name: Validate skills against the Agent Skills spec
+      - name: Agent Skills spec (skills-ref 0.1.1)
         run: |
           for dir in skills/*/; do
             uvx --from skills-ref==0.1.1 agentskills validate "$dir"
