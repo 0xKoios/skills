@@ -11,7 +11,7 @@ The durable record of accomplishments: one markdown file at **Brag path**, group
 One accomplishment written as action → result → evidence.
 
 **Evidence**:
-Proof that backs an entry (metric, ticket or PR reference, observable outcome, or qualitative context). Missing proof is marked `(evidence needed)` — an entry with a gap is still worth saving.
+Proof that backs an entry (metric, ticket or PR reference, observable outcome, or qualitative context). Missing proof is marked `(evidence needed)`, a missing result `(result needed)` — an entry with a gap is still worth saving.
 
 **Work log**:
 An optional markdown file of todo items and short daily lines (`done |`, `blocked |`, `decision |`, `note |`) grouped by sprint or month — raw material that **brag-summarize** turns into **Entries**.

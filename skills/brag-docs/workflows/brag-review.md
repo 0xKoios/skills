@@ -18,7 +18,7 @@ Propose the **top 3–5** entries by impact (strongest evidence and widest benef
 
 ## Fill gaps
 
-For each picked entry still marked `(evidence needed)` or with a vague result, ask one question: "What metric changed?", "Who was unblocked?", "Ticket ID or date?" Accept "nothing" and keep the entry qualitative.
+For each picked entry still marked `(evidence needed)` or `(result needed)`, or with a vague result, ask one question: "What metric changed?", "Who was unblocked?", "Ticket ID or date?" Accept "nothing" and keep the entry qualitative.
 
 ## Draft
 

@@ -24,6 +24,8 @@ Prefer the strongest evidence available; otherwise `(evidence needed)`.
 | 4 | **Qualitative + context** | Who asked for it, what was broken before, scope/constraints |
 | 5 | **Evidence needed** | `(evidence needed)` — leave the gap visible and save the entry |
 
+A missing **result** is marked `(result needed)` in the result slot the same way: keep the entry, leave the gap visible.
+
 **Evidence the user almost always has** — offer these when they say "I have no proof": the ticket ID, the date it closed, who asked for it, what was broken or slow before. Each is rank 2–4.
 
 Ask for evidence **once** per entry. No answer → mark `(evidence needed)` and move on; **brag-review** asks again only for entries picked for a review.

@@ -36,7 +36,7 @@ Done when config is in hand and the workflow file is open.
 ```markdown
 # Brag Doc
 
-## Sprint 4
+## Sprint 4 — 2026-12-22 to 2027-01-04
 <!-- summarized through 2026-12-23 -->
 - shipped | Added row-count checks against SSIS → 3/3 tables match → PR #18
 
@@ -44,7 +44,7 @@ Done when config is in hand and the workflow file is open.
 - collaboration | Paired with infra on image build → team can run bcp → (evidence needed)
 ```
 
-- One `##` heading per sprint (`## Sprint N`, when entries come from a work log that uses sprints) or per month (`## YYYY-MM`, otherwise). Newest heading first; new entries go at the end of their heading.
+- **Heading for a date** (every workflow uses this rule): if `~/.config/work-log/config.md` exists with `Sprint length (days)` and `Sprint 1 start` set, the date's sprint as `## Sprint N — YYYY-MM-DD to YYYY-MM-DD` (sprint `k` starts at `Sprint 1 start + (k − 1) × length`, ends `length − 1` days later); otherwise `## YYYY-MM`. Newest heading first, ordered by start date; new entries go at the end of their heading.
 - `<!-- summarized through YYYY-MM-DD -->` sits right under a heading written by **brag-summarize**: the last log day already turned into entries.
 - Entries use the one-liner format from the evidence reference.
 - File missing at `Brag path` → create it with `# Brag Doc` on the first write.

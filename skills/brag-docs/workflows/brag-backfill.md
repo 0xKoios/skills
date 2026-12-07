@@ -13,7 +13,7 @@ Offer to look these up first; the user may decline. A CLI that is missing or not
 
 - **Git:** `git -C <repo> log --author="$(git -C <repo> config user.email)" --since="<start> 00:00" --until="<end> 23:59:59" --no-merges --date=short --pretty='%ad %h %s'` in repos the user names (default: current repo).
 - **GitHub:** `gh search prs --author @me --merged-at "<start>..<end>" --json number,title,repository,state,closedAt,url --limit 100`.
-- **Azure DevOps:** `az repos pr list --creator <user email> --status completed` and `az boards query --wiql` for work items assigned to the user and closed in the period, using the `az devops configure` defaults or an org/project the user gives.
+- **Azure DevOps:** `az repos pr list --creator <user email> --status completed --org <org> --project <project>` (email from `az account show --query user.name -o tsv`) and `az boards query --org <org> --project <project> --wiql` for work items with `[System.AssignedTo] EVER @Me` closed in the period; org/project from the `az devops configure` defaults or as the user gives them.
 
 Show what was found as prompts for the interview, not as finished entries.
 
@@ -33,6 +33,6 @@ The user may paste old notes, chat snippets or ticket titles. Stop a chunk when 
 1. Merge related answers and source items into one accomplishment where they tell one story.
 2. Rewrite each per **Rewrite a rough note** — evidence asked once, gaps marked.
 3. Assign a primary **category** when helpful.
-4. Follow **Confirm and write** in `brag-capture.md`, with entries under the month (`## YYYY-MM`) each piece of work landed in.
+4. Follow **Confirm and write** in `brag-capture.md`, with each entry under the heading for the day its work landed (**Heading for a date**, `../SKILL.md` §3).
 
 Done when that gate completes for the agreed period (including declined or zero entries).

@@ -12,7 +12,7 @@ Goal: turn a sprint or date range of the user's work log into **Entries** in the
 
 The log groups days under `## Sprint N — YYYY-MM-DD to YYYY-MM-DD` or `## YYYY-MM` headings, newest first, with day headings `### YYYY-MM-DD` and lines starting `done |`, `blocked |`, `decision |` or `note |`. The `## Todo` section is not read.
 
-1. **Target headings**: a sprint → its `## Sprint N` heading in the brag file. A date range → split it by the log's sprints (or by month, when the log uses `## YYYY-MM`); each part gets its own heading.
+1. **Target headings**: a sprint → its heading in the brag file, per **Heading for a date** (`../SKILL.md` §3). A date range → split it by the log's sprints (or by month, when the log uses `## YYYY-MM`); each part gets its own heading.
 2. **Skip what is done**: under each target heading in the brag file, `<!-- summarized through YYYY-MM-DD -->` marks the last log day already summarized. Read only later days. "Redo" or "again" from the user (for example after backfilling earlier days) → read the whole part; existing entries stay, and **Skip work already covered** below keeps them from being repeated.
 3. Nothing new to read → say so and stop.
 

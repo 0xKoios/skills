@@ -3,8 +3,8 @@ name: work-log
 description: >-
   Personal work log and todo list kept in one markdown file, grouped by sprint
   and day. Use when the user adds, starts, finishes, drops or waits on a todo;
-  says they finished or are blocked on something; wants to log a note or a
-  decision; asks for a standup; asks "where was I" or what is pending; or
+  says they finished or are blocked on something; wants to log a note, a
+  decision or what they just did in this chat; asks for a standup; asks "where was I" or what is pending; or
   wants to fill in days they forgot to log from git, GitHub or Azure DevOps.
 license: MIT
 ---
@@ -73,11 +73,11 @@ Only operations that add a **log line** write under today's heading inside the c
 - **Start** → move the item to `### Doing`, add `(since MM-DD)`.
 - **Wait / blocked on someone** → move the item to `### Waiting` with what it waits on and `(since MM-DD)`; no matching item → add a new Waiting item in the user's words. Also log `blocked | <what it waits on>`.
 - **Unblocked** → move it back to `### Doing` with a new `(since MM-DD)`.
-- **Done** → remove the item from Todo, log `done | <item>`. Then ask **once**: "What changed, or how could someone see it?" Add the answer as `→ result → evidence`; no answer → leave the line as is.
+- **Done** → remove the item from Todo, log `done | <item>`; no matching todo → just log `done | <what they said>`. Then ask **once**: "What changed, or how could someone see it?" Add the answer as `→ result → evidence`; no answer → leave the line as is.
 - **Drop** → remove the item; log nothing unless the user gives a reason (then `decision |`).
 - **Note / decision / blocker** the user states → one line with the matching marker.
 - **"Log what we just did"** → condense the current chat session into one to three lines (what was done, what was decided, what is still open), then **Confirm rewrites**.
-- **"Where was I" / "what's pending"** → read back Doing, Waiting (with days waited) and the most recent logged day. Write nothing.
+- **"Where was I" / "what's pending"** → read back `### Doing`, `### Waiting` (with days waited), the first items of `### Next`, and the most recent logged day. Write nothing.
 
 Done when the file reflects the request and the user has the one-line report.
 
@@ -87,7 +87,7 @@ On "standup" (or "daily", "scrum update"), write nothing and output, in `Output 
 
 - **Yesterday:** lines from the most recent logged day **before today**, rewritten as short phrases. Skip `note` lines that are not about work. No earlier logged day → say nothing was logged and offer backfill (`workflows/backfill.md`). Never fill it from today.
 - **Today:** items in `### Doing`, then the first two items of `### Next`.
-- **Blockers:** `### Waiting` items with days waited ("waiting on infra for prod SA, 5 days"), plus `blocked |` lines from today and that most recent day.
+- **Blockers:** `### Waiting` items with days waited ("waiting on infra for prod SA, 5 days"), plus `blocked |` lines from today and that most recent day that are not already listed as a Waiting item.
 
 Keep it pasteable: three labeled lines or short bullet groups, no headings. An empty part says `none`.
 
@@ -96,7 +96,7 @@ Done when the user has the standup text and the file is unchanged.
 ## 6. Sprints and months
 
 - **Sprint number and dates** from config: sprint `k` starts at `Sprint 1 start + (k − 1) × length` (k may be ≤ 0 for dates before sprint 1); end = start + length − 1 calendar day.
-- **New sprint:** on the first log line written on or after a sprint's start date, add `## Sprint N — start to end` above the previous sprint, then ask for a one-line goal. Skipped → no `Goal:` line.
+- **New sprint:** on the first log line written on or after a sprint's start date, add `## Sprint N — start to end` above the previous sprint, then ask for a one-line goal — only for the current sprint, never for a past sprint created by backfill. Skipped → no `Goal:` line.
 - **No sprints configured:** use `## YYYY-MM` for the month of the day being written.
 - **Writing to a past day** (backfill): insert its sprint/month and day headings in date order, newest first, not at the top.
 

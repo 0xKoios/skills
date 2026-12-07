@@ -20,7 +20,7 @@ Whatever the answer — including "nothing" — draft the **Entry** and mark rem
 This is the write gate for capture and for **brag-backfill**, which points here. Rules **Confirm before writing**, **Append-only** and **Report** in `../SKILL.md` §2 apply.
 
 1. Show all drafts with gaps labeled and ask whether to save them.
-2. On agreement, append under the right heading (`../SKILL.md` §3): the current sprint's `## Sprint N` when **Work log path** is set and that log's newest heading is a sprint; otherwise `## YYYY-MM` for the month the work happened. Create the heading (newest first) or the file if missing.
+2. On agreement, append under the heading for the day the work happened (**Heading for a date**, `../SKILL.md` §3; default today). Create the heading (newest first) or the file if missing.
 3. Report.
 
 Done when the user agreed and the entries are in the file — or they declined.
