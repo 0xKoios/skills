@@ -4,7 +4,8 @@ description: >-
   Personal work log and todo list kept in one markdown file, grouped by sprint
   and day. Use when the user adds, starts, finishes, drops or waits on a todo;
   says they finished or are blocked on something; wants to log a note, a
-  decision or what they just did in this chat; asks for a standup; asks "where was I" or what is pending; or
+  decision or what they just did in this chat; asks for a standup; asks "where was I" or what is pending;
+  asks how far a card has got or wants a comment drafted for a card; or
   wants to fill in days they forgot to log from git, GitHub or Azure DevOps.
 license: MIT
 ---
@@ -28,9 +29,10 @@ Done when config and the current log are in hand.
 
 ## Todo
 ### Doing
-- DQ check sales table (since 12-22)
+- [4821](https://dev.azure.com/contoso/Migration/_workitems/edit/4821) DQ check sales table (since 12-22)
 ### Next
-- Migrate inventory package
+- [4830](https://dev.azure.com/contoso/Migration/_workitems/edit/4830) Migrate inventory package
+- Write design note for retry policy
 ### Waiting
 - Prod service account from infra team (since 12-18)
 
@@ -40,8 +42,8 @@ Done when config and the current log are in hand.
 Goal: DQ checks + start inventory
 
 ### 2026-12-23
-- done | Row-count check vs SSIS → matches 3/3 tables → PR #18
-- note | customer_id has ~0.2% nulls, need to ask source owner
+- done | [4821](https://dev.azure.com/contoso/Migration/_workitems/edit/4821) Row-count check vs SSIS → matches 3/3 tables → PR #18
+- note | [4821](https://dev.azure.com/contoso/Migration/_workitems/edit/4821) customer_id has ~0.2% nulls, need to ask source owner
 
 ### 2026-12-22
 - note | started DQ check for sales
@@ -52,6 +54,8 @@ Goal: DQ checks + start inventory
 - **Order:** newest sprint (or month) first; newest day first inside it. A day with nothing logged gets no heading.
 - **Todo items** are plain bullets, no checkboxes. Items in `### Doing` and `### Waiting` end with `(since MM-DD)`; Waiting items also say who or what they wait on.
 - **Log lines** start with one marker: `done |`, `blocked |`, `decision |` or `note |`. Choose it from what the user typed; they never type markers. A `done` line may carry `→ result → evidence` when known.
+- **Card number** (optional): an Azure DevOps work-item number right after the bullet in Todo, or right after the marker in a log line, written as a markdown link whose link text is the card number: `[4821](<ADO org>/<ADO project>/_workitems/edit/<n>)`, built from config (spaces in the project name become `%20`). A number counts as a card number only at the start of the text; numbers elsewhere (`3/3`, `PR #18`) are content. "card 4821", "#4821" or "AB#4821" from the user → write the link. Items without a card are fine.
+- **No org or project:** the first time a card is written while `ADO org` or `ADO project` is `not set yet`, collect them per `workflows/setup.md` (Backfill sources — on first need). Skipped → write a bare `4821`; it still counts as the card number and matches the linked form.
 - **Content stays as typed**, in whatever language the user wrote. Do not translate it.
 
 ## 3. Rules
@@ -69,7 +73,8 @@ Goal: DQ checks + start inventory
 
 Only operations that add a **log line** write under today's heading inside the current sprint (or month), creating either if missing (§6). Add, start, unblock and drop change Todo only. New items and moved items go at the end of their section. Keep the spacing of the example in §2.
 
-- **Add todo** → bullet at the end of `### Next` (or Doing / Waiting if the user says so).
+- **Add todo** → bullet at the end of `### Next` (or Doing / Waiting if the user says so). Given only a card number ("add 4830") → read its title with `az boards work-item show --id <n> --org <ADO org> --query 'fields."System.Title"' -o tsv` (read-only); `az` missing, not signed in or no such item → ask for a short name once.
+- **Matching by number:** "start 4821", "done 4821" match the item with that card number.
 - **Start** → move the item to `### Doing`, add `(since MM-DD)`.
 - **Wait / blocked on someone** → move the item to `### Waiting` with what it waits on and `(since MM-DD)`; no matching item → add a new Waiting item in the user's words. Also log `blocked | <what it waits on>`.
 - **Unblocked** → move it back to `### Doing` with a new `(since MM-DD)`.
@@ -77,6 +82,8 @@ Only operations that add a **log line** write under today's heading inside the c
 - **Drop** → remove the item; log nothing unless the user gives a reason (then `decision |`).
 - **Note / decision / blocker** the user states → one line with the matching marker.
 - **"Log what we just did"** → condense the current chat session into one to three lines (what was done, what was decided, what is still open), then **Confirm rewrites**.
+- **Card status** ("how far is 4821", "4821 ไปถึงไหนแล้ว") → where the card sits in Todo (or that it is not there), then every log line with that card number, oldest first with its date, then the card link. Write nothing.
+- **Card comment** ("draft a comment for 4821") → write a short comment for the team from that card's log lines, in `Output language`, and show it for the user to paste into the card. You never post to the board yourself, even if asked: say so and hand over the text. Write nothing to the log unless the user asks.
 - **"Where was I" / "what's pending"** → read back `### Doing`, `### Waiting` (with days waited), the first items of `### Next`, and the most recent logged day. Write nothing.
 
 Done when the file reflects the request and the user has the one-line report.
@@ -89,7 +96,7 @@ On "standup" (or "daily", "scrum update"), write nothing and output, in `Output 
 - **Today:** items in `### Doing`, then the first two items of `### Next`.
 - **Blockers:** `### Waiting` items with days waited ("waiting on infra for prod SA, 5 days"), plus `blocked |` lines from today and that most recent day that are not already listed as a Waiting item.
 
-Keep it pasteable: three labeled lines or short bullet groups, no headings. An empty part says `none`.
+Keep card numbers, as plain numbers without the link, at the front of the items they belong to. Keep it pasteable: three labeled lines or short bullet groups, no headings. An empty part says `none`.
 
 Done when the user has the standup text and the file is unchanged.
 

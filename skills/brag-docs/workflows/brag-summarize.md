@@ -19,7 +19,7 @@ The log groups days under `## Sprint N — YYYY-MM-DD to YYYY-MM-DD` or `## YYYY
 ## Draft
 
 1. **Skip work already covered**: read the entries already under each target heading (from brag-capture or earlier runs) and drop log lines whose work they already describe.
-2. **Merge** lines that tell one story — the same work across several days, a `blocked` line and the `done` that cleared it — into one accomplishment.
+2. **Merge** lines that tell one story — the same work across several days, a `blocked` line and the `done` that cleared it — into one accomplishment. Lines with the same card number (a work-item number right after the marker, linked `done | [4821](…) …` or bare `done | 4821 …`) are always one story.
 3. **Use lines by marker**: `done` lines are the accomplishments; `decision` lines give the why and can be results of their own; `blocked` and `note` lines are context only, never entries on their own.
 4. **Rewrite** each per **Rewrite a rough note**, in `Output language`. Keep result and evidence already on the line: `→ result → evidence`; a single `→ Y` is evidence when Y is a reference (PR, ticket, dashboard, doc), otherwise the result. Anything missing → ask **once** per entry; still missing → `(result needed)` in the result slot, `(evidence needed)` in the evidence slot.
 5. Tag a primary **category** and check **Anti-patterns**.

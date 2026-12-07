@@ -32,6 +32,6 @@ Ask one at a time; offer the default so the user can just agree.
 
 ## Backfill sources — on first need
 
-`Repos`, `ADO org` and `ADO project` are not part of core setup. When `backfill.md` first needs one that is `not set yet`: ask for it (the user may skip — then the template's default applies for this run), show the config line, save it on agreement, and continue the backfill.
+`Repos`, `ADO org` and `ADO project` are not part of core setup. When `backfill.md` first needs one that is `not set yet`, or `ADO org` / `ADO project` the first time a card is written (`../SKILL.md` §2): ask for it (the user may skip — then the template's default applies for this run), show the config line, save it on agreement, and continue what you were doing.
 
 Done when the config exists and the log file exists at `Log path` — or the user declined.

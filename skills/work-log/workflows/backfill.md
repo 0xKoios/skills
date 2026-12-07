@@ -22,10 +22,10 @@ Use each in order. A CLI that is missing or not signed in → skip it and say so
 ## Draft
 
 1. **Group** what tells one story into one line: a PR and its commits (from `gh pr view`), commits touching the same files within three days, a work item and the PR that closed it. A group gets one line only, on its date — not extra lines on earlier days.
-5. **Skip what is already in the log**: drop a drafted line when its reference (PR number, work-item ID, commit hash) or its title already appears in the log on any day.
+5. **Skip what is already in the log**: drop a drafted line when its card number, its reference (PR number, commit hash) or its title already appears in the log on any day.
 2. **Marker**: merged PR or closed work item → `done |`; anything else → `note |`. Use `decision |` or `blocked |` only when the source text says so.
 3. **Date** each line on the day the work landed: the latest of merge date, close date and last commit date in the group.
-4. **Text**: the PR or work-item title, plus a short detail from commit messages if it adds something; references go after `→` (`→ PR #15`, `→ AB#4821`). Numbers only if the source contains them. Backfilled `done` lines do not trigger the "what changed" question from `../SKILL.md` §4.
+4. **Text**: the PR or work-item title, plus a short detail from commit messages if it adds something; a work item's card link at the front (`done | [4821](…) …`, per `../SKILL.md` §2), and other references after `→` (`→ PR #15`); a PR that closes a work item takes that card number. Numbers only if the source contains them. Backfilled `done` lines do not trigger the "what changed" question from `../SKILL.md` §4.
 
 ## Confirm and write
 
