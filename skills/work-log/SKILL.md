@@ -55,7 +55,8 @@ Goal: DQ checks + start inventory
 - **Todo items** are plain bullets, no checkboxes. Items in `### Doing` and `### Waiting` end with `(since MM-DD)`; Waiting items also say who or what they wait on.
 - **Log lines** start with one marker: `done |`, `blocked |`, `decision |` or `note |`. Choose it from what the user typed; they never type markers. A `done` line may carry `→ result → evidence` when known.
 - **Card number** (optional): an Azure DevOps work-item number right after the bullet in Todo, or right after the marker in a log line, written as a markdown link whose link text is the card number: `[4821](<ADO org>/<ADO project>/_workitems/edit/<n>)`, built from config (spaces in the project name become `%20`). A number counts as a card number only at the start of the text; numbers elsewhere (`3/3`, `PR #18`) are content. "card 4821", "#4821" or "AB#4821" from the user → write the link. Items without a card are fine.
-- **No org or project:** the first time a card is written while `ADO org` or `ADO project` is `not set yet`, collect them per `workflows/setup.md` (Backfill sources — on first need). Skipped → write a bare `4821`; it still counts as the card number and matches the linked form.
+- **No org or project:** the first time a card is written while `ADO org` or `ADO project` is `not set yet`, collect them per `workflows/setup.md` (Backfill sources — on first need). Either is `none` (the user skipped) → write a bare `4821`; it still counts as the card number and matches the linked form.
+- **Upgrade on touch:** a bare card number on an item or line you write (start, done, wait, unblock, a new log line) becomes the link once `ADO org` and `ADO project` are set. Other past lines stay as they are.
 - **Content stays as typed**, in whatever language the user wrote. Do not translate it.
 
 ## 3. Rules
@@ -73,7 +74,7 @@ Goal: DQ checks + start inventory
 
 Only operations that add a **log line** write under today's heading inside the current sprint (or month), creating either if missing (§6). Add, start, unblock and drop change Todo only. New items and moved items go at the end of their section. Keep the spacing of the example in §2.
 
-- **Add todo** → bullet at the end of `### Next` (or Doing / Waiting if the user says so). Given only a card number ("add 4830") → read its title with `az boards work-item show --id <n> --org <ADO org> --query 'fields."System.Title"' -o tsv` (read-only); `az` missing, not signed in or no such item → ask for a short name once.
+- **Add todo** → bullet at the end of `### Next` (or Doing / Waiting if the user says so). Given only a card number ("add 4830"): `ADO org` or `ADO project` is `not set yet` → collect them first (§2); either is `none` → skip `az` and ask for a short name; otherwise read its title with `az boards work-item show --id <n> --org <ADO org> --query 'fields."System.Title"' -o tsv` (read-only); `az` missing, not signed in or no such item → ask for a short name once.
 - **Matching by number:** "start 4821", "done 4821" match the item with that card number.
 - **Start** → move the item to `### Doing`, add `(since MM-DD)`.
 - **Wait / blocked on someone** → move the item to `### Waiting` with what it waits on and `(since MM-DD)`; no matching item → add a new Waiting item in the user's words. Also log `blocked | <what it waits on>`.
@@ -82,7 +83,7 @@ Only operations that add a **log line** write under today's heading inside the c
 - **Drop** → remove the item; log nothing unless the user gives a reason (then `decision |`).
 - **Note / decision / blocker** the user states → one line with the matching marker.
 - **"Log what we just did"** → condense the current chat session into one to three lines (what was done, what was decided, what is still open), then **Confirm rewrites**.
-- **Card status** ("how far is 4821", "4821 ไปถึงไหนแล้ว") → where the card sits in Todo (or that it is not there), then every log line with that card number, oldest first with its date, then the card link. Write nothing.
+- **Card status** ("how far is 4821", "4821 ไปถึงไหนแล้ว") → where the card sits in Todo (or that it is not there), then every log line with that card number, oldest first with its date and the card shown as a plain number, then the card link once. Reply in `Output language`; quoted log lines stay as typed. Write nothing.
 - **Card comment** ("draft a comment for 4821") → write a short comment for the team from that card's log lines, in `Output language`, and show it for the user to paste into the card. You never post to the board yourself, even if asked: say so and hand over the text. Write nothing to the log unless the user asks.
 - **"Where was I" / "what's pending"** → read back `### Doing`, `### Waiting` (with days waited), the first items of `### Next`, and the most recent logged day. Write nothing.
 

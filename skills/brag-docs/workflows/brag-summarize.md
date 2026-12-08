@@ -6,7 +6,7 @@ Goal: turn a sprint or date range of the user's work log into **Entries** in the
 
 1. Read config. Missing → **brag-setup** (`brag-setup.md`) first.
 2. **Work log path** `not set yet` → ask for it (collect per **On first need** in `brag-setup.md`), or offer **brag-capture** if the user has no log.
-3. **Agree what to summarize**: a sprint ("sprint 3", "last sprint") or a date range. A sprint still running is fine: summarize up to today; the marker lets a later run pick up the rest.
+3. **Agree what to summarize**: a sprint ("sprint 3", "last sprint") or a date range. A sprint still running, or a range that reaches today, is fine: summarize up to yesterday (today may still get lines); the marker lets a later run pick up the rest.
 
 ## Read the log
 

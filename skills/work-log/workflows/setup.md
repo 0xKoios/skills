@@ -32,6 +32,6 @@ Ask one at a time; offer the default so the user can just agree.
 
 ## Backfill sources — on first need
 
-`Repos`, `ADO org` and `ADO project` are not part of core setup. When `backfill.md` first needs one that is `not set yet`, or `ADO org` / `ADO project` the first time a card is written (`../SKILL.md` §2): ask for it (the user may skip — then the template's default applies for this run), show the config line, save it on agreement, and continue what you were doing.
+`Repos`, `ADO org` and `ADO project` are not part of core setup. When `backfill.md` first needs one that is `not set yet`, or `ADO org` / `ADO project` the first time a card is written (`../SKILL.md` §2): ask for it — `ADO org` and `ADO project` together — show the config lines, save them on agreement, and continue what you were doing. `ADO org` is a full URL: a bare name (`contoso`) → `https://dev.azure.com/contoso`. The user may skip: save `none` for what they skipped and say so in one line. Saying skip is the agreement; do not ask again to save it. A `none` field is never asked again unless the user asks to change it.
 
 Done when the config exists and the log file exists at `Log path` — or the user declined.

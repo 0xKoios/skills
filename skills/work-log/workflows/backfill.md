@@ -15,17 +15,17 @@ Use each in order. A CLI that is missing or not signed in → skip it and say so
    `git -C <repo> log --author="$(git -C <repo> config user.email)" --since="<start> 00:00" --until="<end> 23:59:59" --no-merges --date=short --name-only --pretty='%ad %h %s'`
 2. **GitHub** — across all repos, not just the current one:
    `gh search prs --author @me --created "<start>..<end>"` and `gh search prs --author @me --merged-at "<start>..<end>"`, each with `--json number,title,repository,state,createdAt,closedAt,url --limit 100`; drop duplicates. For each PR in a scanned repo, `gh pr view <n> -R <repo> --json commits` gives its commits for grouping.
-3. **Azure DevOps** — use `ADO org` / `ADO project`; when `not set yet`, fall back to the `az devops configure` defaults, and ask only if those are empty too.
+3. **Azure DevOps** — use `ADO org` / `ADO project`; when `none`, fall back to the `az devops configure` defaults, and skip Azure DevOps (say so) if those are empty too.
    - Work items: `az boards query --org <ADO org> --project <ADO project> --wiql` with `[System.ChangedDate] >= '<start>'` and **no upper bound** (ChangedDate is the item's *last* change, so work done in the range on items touched since would be lost), and `([System.ChangedBy] EVER @Me OR [System.AssignedTo] EVER @Me)` (plain `[System.ChangedBy] = @Me` matches only the last person to change an item). Then keep only items whose updates show a revision by the user inside the range: `az devops invoke --area wit --resource updates --route-parameters id=<id> --org <ADO org> -o json`.
    - Pull requests: `az repos pr list --creator <user email, from `az account show --query user.name -o tsv`> --status all --org <ADO org> --project <ADO project>` and keep those created or completed in the range.
 
 ## Draft
 
 1. **Group** what tells one story into one line: a PR and its commits (from `gh pr view`), commits touching the same files within three days, a work item and the PR that closed it. A group gets one line only, on its date — not extra lines on earlier days.
-5. **Skip what is already in the log**: drop a drafted line when its card number, its reference (PR number, commit hash) or its title already appears in the log on any day.
-2. **Marker**: merged PR or closed work item → `done |`; anything else → `note |`. Use `decision |` or `blocked |` only when the source text says so.
-3. **Date** each line on the day the work landed: the latest of merge date, close date and last commit date in the group.
-4. **Text**: the PR or work-item title, plus a short detail from commit messages if it adds something; a work item's card link at the front (`done | [4821](…) …`, per `../SKILL.md` §2), and other references after `→` (`→ PR #15`); a PR that closes a work item takes that card number. Numbers only if the source contains them. Backfilled `done` lines do not trigger the "what changed" question from `../SKILL.md` §4.
+2. **Skip what is already in the log**: drop a drafted line when its card number, its reference (PR number, commit hash) or its title already appears in the log on any day.
+3. **Marker**: merged PR or closed work item → `done |`; anything else → `note |`. Use `decision |` or `blocked |` only when the source text says so.
+4. **Date** each line on the day the work landed: the latest of merge date, close date and last commit date in the group.
+5. **Text**: the PR or work-item title, plus a short detail from commit messages if it adds something; a work item's card link at the front (`done | [4821](…) …`, per `../SKILL.md` §2), and other references after `→` (`→ PR #15`); a PR that closes a work item takes that card number. Numbers only if the source contains them. Backfilled `done` lines do not trigger the "what changed" question from `../SKILL.md` §4.
 
 ## Confirm and write
 
