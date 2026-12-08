@@ -18,7 +18,7 @@ The agent has no memory between chats; this file is how it finds the log. Values
 ## Azure DevOps and backfill sources (collected on first need)
 
 - Repos: not set yet
-  (absolute paths of local git repos to scan, comma-separated; `not set yet` → current repo)
+  (absolute paths to scan, comma-separated: a git repo, or a parent folder whose child and grandchild repos are all scanned; `not set yet` → current repo)
 - ADO org: not set yet
   (e.g. `https://dev.azure.com/contoso`; asked with ADO project on the first backfill or the first card; `none` = skipped: cards are written without a link, backfill uses the `az devops configure` default)
 - ADO project: not set yet
