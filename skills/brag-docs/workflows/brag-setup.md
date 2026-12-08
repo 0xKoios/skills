@@ -1,28 +1,18 @@
 # Workflow: brag-setup
 
-Goal: create or refresh user config from `../config.template.md`. Write only to the config path in `../SKILL.md` §1. No secrets in the repo copy — user config lives only under that path.
+Goal: create or refresh user config from `../config.template.md`. Write only to the config path in `../SKILL.md` §1 — never into the skill folder.
 
-Run when config is missing, the user asks to set up brag docs, or store preferences changed.
+Run when config is missing, the user asks to set up brag docs, or the path or language changed.
 
-## Core (first run or refresh)
+## Core
 
-1. **Store** — ask where entries should go [default: **markdown**]:
-   - **markdown** — local file (default).
-   - **notion** — append to an existing page (URL or id).
-   - **chat-only** — pasteable markdown in chat; no file or Notion write.
-2. **Store owner** — ask whose device or account holds the store [default: **personal**]:
-   - **personal** — entries are generalized before every write (`../references/personal-store.md`).
-   - **work** — entries keep company detail.
-3. **Target** — only if needed:
-   - Markdown: **Store path** (suggest `~/brag-docs/YYYY.md` for the year they want; confirm expanded path).
-   - Notion: **Notion target** (page URL or id — link existing page only; no heading scaffold in v1).
-   - Chat-only: skip path/Notion fields (leave **Store path** and **Notion target** as `not set yet`; **Store** `chat-only` is enough).
-4. **Write** — show the filled config (use `not set yet` for fields not chosen yet). After explicit **yes**, write **only** to the config path in `../SKILL.md` §1 — not into the skill repo. Anything other than yes → **done**; config file unchanged.
+1. **Work log** — if `~/.config/work-log/config.md` exists and has a `Log path`, copy it into **Work log path** and say so. Otherwise leave **Work log path** `not set yet`.
+2. **Brag path** — suggest a file named brag.md in the same folder as the work log when there is one, else `~/brag-docs/brag.md`. Show the expanded absolute path and confirm it.
+3. **Output language** — default `English`.
+4. **Write** — show the filled config and ask whether to save it. Any clear agreement → write it; edits → apply, then write; no → stop, nothing written.
 
-Done when the config file exists and the user has a next step — or when they declined the write. Suggest: **`brag-capture`** for a first win.
+Done when the config file exists and the user has a next step — or they declined. Suggest **brag-capture** for a first entry, or summarizing the latest sprint when a work log exists.
 
 ## On first need
 
-When a later workflow hits `not set yet` for Store path or Notion target: collect the value, preview the config addition, write after **yes**, continue. User says **skip** → keep `not set yet` for that field; **this run** is paste-only (no file, no Notion, no invented path). Do not continue into a persist step for that run.
-
-Rerun core when the user changes store type or store owner.
+When a later workflow hits `not set yet` for **Brag path** or **Work log path**: ask for the value (the user may skip), show the config line, save it on agreement, and continue. Skipped **Brag path** → show the drafted entries as pasteable markdown and stop; do not invent a path.

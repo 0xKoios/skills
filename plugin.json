@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "koios-skills",
+  "version": "0.1.0",
+  "description": "Work log with todo, standup and backfill, plus a brag document built from it.",
+  "author": { "name": "0xKoios", "url": "https://github.com/0xKoios" },
+  "repository": "https://github.com/0xKoios/skills",
+  "license": "MIT",
+  "keywords": ["work-log", "todo", "standup", "brag-docs", "performance-review"]
+}

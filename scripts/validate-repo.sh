@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Structure check: skill frontmatter, file references, one SKILL.md per folder.
-# Usage: scripts/check-skill.sh   (run from anywhere; exits 1 on any error)
+# Repo check: skill frontmatter, file references, one SKILL.md per folder, plugin manifests.
+# Usage: scripts/validate-repo.sh   (run from anywhere; exits 1 on any error)
 set -u
 cd "$(dirname "$0")/.."
 errors=0
@@ -34,8 +34,31 @@ for dir in skills/*/; do
   ls "$dir" | grep -qx 'SKILL.md' || fail "${dir}: missing SKILL.md (exact name, uppercase)"
 done
 
+# Plugin manifests (Agent Plugins 1.0): valid JSON, names consistent, marketplace points at the repo root
+python3 - <<'PY' || errors=$((errors + 1))
+import json, sys
+try:
+    plugin = json.load(open("plugin.json"))
+    market = json.load(open(".github/plugin/marketplace.json"))
+except (OSError, ValueError) as e:
+    sys.exit(f"ERROR: plugin manifests: {e}")
+bad = []
+if plugin.get("$schema") != "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json":
+    bad.append("plugin.json: $schema must be the Agent Plugins 1.0.0 URL")
+allowed = {"$schema", "name", "version", "description", "author", "homepage", "repository", "license", "keywords", "extensions"}
+bad += [f"plugin.json: field '{k}' is not in Agent Plugins 1.0" for k in plugin if k not in allowed]
+entries = [p for p in market.get("plugins", []) if p.get("name") == plugin.get("name")]
+if len(entries) != 1:
+    bad.append(f"marketplace.json: needs exactly one entry named '{plugin.get('name')}'")
+elif entries[0].get("source", "").rstrip("/") not in (".", "./", ""):
+    bad.append("marketplace.json: source must be the repo root ('./')")
+for b in bad:
+    print("ERROR:", b)
+sys.exit(1 if bad else 0)
+PY
+
 if [ "$errors" -gt 0 ]; then
   echo "$errors error(s)"
   exit 1
 fi
-echo "OK: all skill checks passed"
+echo "OK: all repo checks passed"
