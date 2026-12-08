@@ -71,10 +71,10 @@ No git either? On GitHub, use **Code → Download ZIP** and copy the folder by h
 
 ### [`work-log`](skills/work-log/)
 
-Your todo list and a short daily log in one markdown file, grouped by sprint and day. You drive it from chat and never open the file.
+Your tasks and what you did on each, in one markdown file grouped by sprint. You drive it from chat and never open the file, but it reads at a glance when you do.
 
-- **Todo:** add, start, wait, done, drop. Cards can be linked to Azure DevOps.
-- **Log:** what you did, decided or got blocked on, one line each.
+- **Tasks:** add, start, wait, done, drop, reorder by priority. Each shows its status and its history.
+- **Tickets (optional):** Azure DevOps, Jira, GitHub Issues or any tracker with a link per id. Draft an update to paste into the ticket.
 - **Standup:** yesterday, today and blockers in one request.
 - **"Where was I":** what you're on, what's waiting, what's next.
 - **Backfill:** fill in forgotten days from git, GitHub and Azure DevOps.
