@@ -14,7 +14,7 @@ One accomplishment written as action → result → evidence.
 Proof that backs an entry (metric, ticket or PR reference, observable outcome, or qualitative context). Missing proof is marked `(evidence needed)`, a missing result `(result needed)` — an entry with a gap is still worth saving.
 
 **Work log**:
-An optional markdown file of todo items and short daily lines (`done |`, `blocked |`, `decision |`, `note |`) grouped by sprint or month — raw material that **brag-summarize** turns into **Entries**.
+An optional markdown file of tasks (each with a status and dated lines such as `Delivered:`, `Decided:`, `Blocked:` or a plain note) grouped by sprint or month — raw material that **brag-summarize** turns into **Entries**.
 
 **Review pack**:
 A review-ready draft built from existing entries: top picks grouped by impact theme, each written as a STAR narrative.

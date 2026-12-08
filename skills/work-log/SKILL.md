@@ -1,22 +1,24 @@
 ---
 name: work-log
 description: >-
-  Personal work log and todo list kept in one markdown file, grouped by sprint
-  and day. Use when the user adds, starts, finishes, drops or waits on a todo;
-  says they finished or are blocked on something; wants to log a note, a
-  decision or what they just did in this chat; asks for a standup; asks "where was I" or what is pending;
-  asks how far a card has got or wants a comment drafted for a card; or
-  wants to fill in days they forgot to log from git, GitHub or Azure DevOps.
+  Personal work log kept in one markdown file: tasks with a status and their
+  dated history, grouped by sprint or month. Use when the user adds, starts,
+  finishes, drops, reorders or waits on a task; says they finished or are
+  blocked on something; wants to log a note, a decision, an idea or what they
+  just did in this chat; asks for a standup; asks "where was I" or what is
+  pending; asks how far a task or ticket has got or wants an update drafted
+  for a ticket; or wants to fill in days they forgot to log from git, GitHub
+  or Azure DevOps.
 license: MIT
 ---
 
 # Work log
 
-Keep one person's **todo list** and **daily log** in a single markdown file, driven entirely from chat. The user should never need to open the file.
+Keep one person's **tasks** and their **history** in a single markdown file, driven entirely from chat. The user should never need to open the file, but when they do, it must read at a glance.
 
 ## 1. Before anything else
 
-1. **Read config** — `~/.config/work-log/config.md` (Windows: `%USERPROFILE%\.config\work-log\config.md`). Missing → run `workflows/setup.md` first; never guess the log path.
+1. **Read config** — `~/.config/work-log/config.md` (Windows: `%USERPROFILE%\.config\work-log\config.md`). Missing → run `workflows/setup.md` first; never guess the log path. A missing field counts as `not set yet` (`Status words` → the default words); an older config with `ADO org` and `ADO project` but no `Tracker` is completed per `workflows/setup.md` (Existing config).
 2. **Read the log** at `Log path`. File missing → `workflows/setup.md` creates it.
 3. **Today** is the local date of the machine you run on.
 
@@ -27,65 +29,88 @@ Done when config and the current log are in hand.
 ```markdown
 # Work Log
 
-## Todo
-### Doing
-- [4821](https://dev.azure.com/contoso/Migration/_workitems/edit/4821) DQ check sales table (since 12-22)
-### Next
-- [4830](https://dev.azure.com/contoso/Migration/_workitems/edit/4830) Migrate inventory package
-- Write design note for retry policy
-### Waiting
-- Prod service account from infra team (since 12-18)
+## Sprint 5 — 2027-01-05 to 2027-01-18
+Goal: finish DQ checks, migrate inventory
 
----
+### DQ check sales table
+Status: **Doing** · Ticket: [4821] · Updated: 2027-01-06
+- 2027-01-05 Delivered: null rule covers 5/5 tables → PR #24
+- 2027-01-06 Idea: dbt tests could replace the DQ DAG
+
+### Prod service account
+Status: **Waiting on** · Waiting on: infra team · Since: 2026-12-18
+- 2027-01-06 chased in the team channel again
+
+### Fix failed nightly load
+Status: **Next** · Ticket: [4840]
+
+### Misc
+- 2027-01-06 helped BI team with a slow query: no partition filter
 
 ## Sprint 4 — 2026-12-22 to 2027-01-04
 Goal: DQ checks + start inventory
 
-### 2026-12-23
-- done | [4821](https://dev.azure.com/contoso/Migration/_workitems/edit/4821) Row-count check vs SSIS → matches 3/3 tables → PR #18
-- note | [4821](https://dev.azure.com/contoso/Migration/_workitems/edit/4821) customer_id has ~0.2% nulls, need to ask source owner
+### DQ check sales table
+Status: **Carried over → Sprint 5** · Ticket: [4821] · Updated: 2026-12-26
+- 2026-12-23 Delivered: row-count check vs SSIS → 3/3 tables match → PR #18
+- 2026-12-24 Decided: null customer_id → "UNKNOWN" in silver
 
-### 2026-12-22
-- note | started DQ check for sales
+### Prod service account
+Status: **Carried over → Sprint 5** · Waiting on: infra team · Since: 2026-12-18
+- 2026-12-18 Blocked: need prod SA before deploying DQ DAG
+
+### Load customer dim
+Status: **Done** · Ticket: [4815]
+- 2026-12-22 Delivered: customer dim live in prod → PR #12
+
+[4815]: https://dev.azure.com/contoso/Migration/_workitems/edit/4815
+[4821]: https://dev.azure.com/contoso/Migration/_workitems/edit/4821
+[4840]: https://dev.azure.com/contoso/Migration/_workitems/edit/4840
 ```
 
-- **Fixed headings, always in English:** `# Work Log`, `## Todo`, `### Doing`, `### Next`, `### Waiting`, `---`, `## Sprint N — YYYY-MM-DD to YYYY-MM-DD`, `Goal: <text>`, `### YYYY-MM-DD`. You find your place by these; never rename or translate them.
-- **No sprints configured** (`Sprint length (days)` or `Sprint 1 start` is `not set yet`): use `## YYYY-MM` instead of `## Sprint N — …`, with no `Goal:` line.
-- **Order:** newest sprint (or month) first; newest day first inside it. A day with nothing logged gets no heading.
-- **Todo items** are plain bullets, no checkboxes. Items in `### Doing` and `### Waiting` end with `(since MM-DD)`; Waiting items also say who or what they wait on.
-- **Log lines** start with one marker: `done |`, `blocked |`, `decision |` or `note |`. Choose it from what the user typed; they never type markers. A `done` line may carry `→ result → evidence` when known.
-- **Card number** (optional): an Azure DevOps work-item number right after the bullet in Todo, or right after the marker in a log line, written as a markdown link whose link text is the card number: `[4821](<ADO org>/<ADO project>/_workitems/edit/<n>)`, built from config (spaces in the project name become `%20`). A number counts as a card number only at the start of the text; numbers elsewhere (`3/3`, `PR #18`) are content. "card 4821", "#4821" or "AB#4821" from the user → write the link. Items without a card are fine.
-- **No org or project:** the first time a card is written while `ADO org` or `ADO project` is `not set yet`, collect them per `workflows/setup.md` (Backfill sources — on first need). Either is `none` (the user skipped) → write a bare `4821`; it still counts as the card number and matches the linked form.
-- **Upgrade on touch:** a bare card number on an item or line you write (start, done, wait, unblock, a new log line) becomes the link once `ADO org` and `ADO project` are set. Other past lines stay as they are.
+- **Fixed headings, always in English:** `# Work Log`; `## Sprint N — YYYY-MM-DD to YYYY-MM-DD` with an optional `Goal: <text>` line; `### <task title>`; `### Misc`. You find your place by these; never rename or translate them.
+- **No sprints configured** (`Sprint length (days)` or `Sprint 1 start` is `not set yet`): use `## YYYY-MM` instead of `## Sprint N — …`, with no `Goal:` line. Everything below about sprints applies to months.
+- **Order:** newest sprint first. Inside a sprint: tasks by status — doing, waiting, not started, then done / dropped / carried over as one group — and `### Misc` last (added with its first line). The order of not-started tasks is their priority (top first); otherwise keep the existing order.
+- **Task block:** `### <title>`, one field line, then dated lines oldest first. Titles are unique within a sprint.
+- **Field line:** fields joined by ` · `; `Status: **<word>**` first, then only the ones that apply, in this order: `Waiting on: <who or what>` and `Since: YYYY-MM-DD` (only while waiting), `Ticket: [id]`, `Updated: YYYY-MM-DD` (the last time the user posted an update into the ticket). Read `|` or `-` between fields too.
+- **Status words:** six fixed meanings — not started, doing, waiting, done, dropped, carried over — shown with the words in `Status words` from config (default `Next / Doing / Waiting on / Done / Dropped / Carried over`). Carried over is always written `<word> → Sprint N` (or `→ YYYY-MM`). A status is read only after `Status:`; a line prefix only after a date, so a word like `Blocked` can be both.
+- **Dated line:** `- YYYY-MM-DD <text>` with the full date. An optional prefix after the date — `Delivered:`, `Decided:`, `Blocked:`, `Idea:` or `Dropped:` — chosen from what the user said; they don't need to type one (a prefix they did type is used once, not doubled). No prefix = a plain note. A `Delivered:` line may carry `→ result → evidence` when known; either part may be missing (`→ PR #24` alone is evidence).
+- **Ticket** (optional): an id from the user's tracker ("4821", "#4821", "AB#4821", "PROJ-123" → the id). In the field line write `Ticket: [id]` and keep one link definition `[id]: <url>` per ticket at the end of the file, sorted, where the url is `Ticket link` from config with `{id}` replaced. `Ticket link` is `not set yet` → collect it per `workflows/setup.md` (Tracker — on first need); it is `none` → write the bare id (`Ticket: 4821`) and no definition. Ids inside line text stay plain.
+- **Upgrade on touch:** a bare id in a field line you write becomes `[id]` with its definition once `Ticket link` is set.
 - **Content stays as typed**, in whatever language the user wrote. Do not translate it.
 
 ## 3. Rules
 
 | Rule | Criterion |
 |---|---|
-| **Write directly** | Todo changes and lines the user dictated are written at once, then reported in one line ("Moved *DQ check* to Doing."). No confirmation. |
+| **Write directly** | Task changes and lines the user dictated are written at once, then reported in one line ("Started *DQ check sales table*."). No confirmation. |
 | **Confirm rewrites** | Text you composed yourself (a summary of the session, backfilled lines) is shown first and you ask in plain words whether to save it. Any clear agreement counts; apply their edits, then write. |
 | **No invented numbers** | Numbers come from the user or from a source you read (commit, PR, work item). Otherwise leave them out. |
-| **Log is append-only** | Add lines; change or delete past lines only when the user asks. Todo is edited freely. |
-| **Repair in place** | A fixed heading is missing (the file was hand-edited) → recreate it in its fixed position (Todo sections in the order Doing, Next, Waiting; `---` before the first sprint/month). Never append at the end of the file instead. |
-| **Ambiguous target** | A request matches more than one todo item ("done DQ" with two DQ items) → ask which one and change nothing until answered. Exception: "done" or "wait" with exactly one match in `### Doing` takes that one. |
+| **Log is append-only** | Dated lines are added, never changed or deleted unless the user asks. Field lines and block order change freely. |
+| **Current sprint only** | New lines go to a block in the current sprint (or month). A past sprint changes only through backfill and the carried-over status at rollover. |
+| **Moves keep every line** | Moving a block (status change, reorder, rollover) moves the heading, field line and all its dated lines: it goes to the end of its new group (not-started tasks keep their priority order); count them before and after; the block must have the same number of lines in its new place. |
+| **Repair in place** | A fixed heading, the `### Misc` heading over Misc lines, or a link definition is missing (the file was hand-edited) → recreate it in its fixed place. Never append at the end of the file instead. |
+| **Ambiguous target** | A request matches more than one task ("done DQ" with two DQ tasks) → ask which one and change nothing until answered. Exception: "done" or "wait" with exactly one match among doing tasks takes that one. |
 
 ## 4. Daily operations
 
-Only operations that add a **log line** write under today's heading inside the current sprint (or month), creating either if missing (§6). Add, start, unblock and drop change Todo only. New items and moved items go at the end of their section. Keep the spacing of the example in §2.
+**Current sprint:** the sprint containing today. A request that writes nothing and finds its heading missing reads the newest sprint as current (read-only requests never roll over).
 
-- **Add todo** → bullet at the end of `### Next` (or Doing / Waiting if the user says so). Given only a card number ("add 4830"): `ADO org` or `ADO project` is `not set yet` → collect them first (§2); either is `none` → skip `az` and ask for a short name; otherwise read its title with `az boards work-item show --id <n> --org <ADO org> --query 'fields."System.Title"' -o tsv` (read-only); `az` missing, not signed in or no such item → ask for a short name once.
-- **Matching by number:** "start 4821", "done 4821" match the item with that card number.
-- **Start** → move the item to `### Doing`, add `(since MM-DD)`.
-- **Wait / blocked on someone** → move the item to `### Waiting` with what it waits on and `(since MM-DD)`; no matching item → add a new Waiting item in the user's words. Also log `blocked | <what it waits on>`.
-- **Unblocked** → move it back to `### Doing` with a new `(since MM-DD)`.
-- **Done** → remove the item from Todo, log `done | <item>`; no matching todo → just log `done | <what they said>`. Then ask **once**: "What changed, or how could someone see it?" Add the answer as `→ result → evidence`; no answer → leave the line as is.
-- **Drop** → remove the item; log nothing unless the user gives a reason (then `decision |`).
-- **Note / decision / blocker** the user states → one line with the matching marker.
-- **"Log what we just did"** → condense the current chat session into one to three lines (what was done, what was decided, what is still open), then **Confirm rewrites**.
-- **Card status** ("how far is 4821", "4821 ไปถึงไหนแล้ว") → where the card sits in Todo (or that it is not there), then every log line with that card number, oldest first with its date and the card shown as a plain number, then the card link once. Reply in `Output language`; quoted log lines stay as typed. Write nothing.
-- **Card comment** ("draft a comment for 4821") → write a short comment for the team from that card's log lines, in `Output language`, and show it for the user to paste into the card. You never post to the board yourself, even if asked: say so and hand over the text. Write nothing to the log unless the user asks.
-- **"Where was I" / "what's pending"** → read back `### Doing`, `### Waiting` (with days waited), the first items of `### Next`, and the most recent logged day. Write nothing.
+**Finding a task:** by ticket id first ("start 4821"), then by exact title, then by a clear partial title in the current sprint. One task can have blocks in several sprints (carried over); they are one task. A block in the current sprint is the one you write to: the task is only in past sprints → open a block for it in the current sprint with the same title (character for character), ticket and its latest status (doing if it was carried over). A rename applies to every block of the task.
+
+- **Add task** → new block with the not-started word, at the end of the not-started group. "Urgent" or "ASAP" → put it at the top of the not-started group instead. Given only a ticket id ("add 4830"): `Tracker` or `Ticket link` is `not set yet` → collect them first (§2), then: `Tracker` is `Azure DevOps` and `ADO org` / `ADO project` are set → read its title with `az boards work-item show --id <n> --org <ADO org> --query 'fields."System.Title"' -o tsv` (read-only); any other tracker, `none`, `az` missing, not signed in or no such item → ask for a short title once.
+- **Reorder** → "move X to the top" or "X before Y" reorders not-started tasks. Report the new top three.
+- **Start** → status doing, and a line `- <today> Started`.
+- **Wait / blocked on someone** → status waiting, `Waiting on: <who or what>`, `Since: <today>`, and a `Blocked: <what it waits on>` line. No matching task → open a new waiting block in the user's words.
+- **Unblocked** (they got what they waited for: "infra granted the SA", "unblocked") → status doing, remove `Waiting on:` and `Since:`, and add a plain line saying what unblocked it. Any status change away from waiting removes `Waiting on:` and `Since:`.
+- **Done** → "done <task>" closes the task: status done and a `Delivered: <what they said was done, or the title>` line. Then ask **once**: "What changed, or how could someone see it?" Add the answer as `→ result → evidence`; no answer → leave the line as is. A step finished inside a task ("finished the null rule for 4821") is only a `Delivered:` line; the task stays open. Unsure which one they meant → ask. Nothing matches → open a block with status done and that line.
+- **Drop** → status dropped and a `Dropped: <reason>` line (`Dropped:` alone when no reason is given).
+- **Note / decision / blocker / idea** the user states → one line with the matching prefix (none for a note) in the task it is about; not about any task → in `### Misc`.
+- **"Log what we just did"** → condense the current chat session into one to three lines (what was done, what was decided, what is still open) in the task they belong to, then **Confirm rewrites**.
+- **Task status** ("how far is 4821", "4821 ไปถึงไหนแล้ว") → the task's status and fields from its newest block, then every dated line from all its blocks, oldest first, then the ticket link once. Reply in `Output language`; quoted lines stay as typed. Write nothing.
+- **Ticket update draft** ("draft a comment for 4821") → from all the task's blocks, take the lines dated on or after the newest `Updated:` among them (all lines when there is none), skipping `Started`; none → say there is nothing new since that date. Write a short update for the team in `Output language` and show it for the user to paste into the ticket. It may propose a change to the ticket (scope, acceptance criteria) from an `Idea:` or `Decided:` line; you never edit the ticket. You never post to the tracker yourself, even if asked: say so and hand over the text. When the user says they posted it → set `Updated: <today>` on the task's current block and report it in one line.
+- **Ideas** ("what ideas are open") → list `Idea:` lines, newest first, each with its date and task title (or Misc). Write nothing.
+- **"Where was I" / "what's pending"** → doing tasks, waiting tasks with days since `Since`, the first three not-started tasks, and the latest three dated lines (skipping `Idea:` and `Started`). Write nothing.
 
 Done when the file reflects the request and the user has the one-line report.
 
@@ -93,24 +118,27 @@ Done when the file reflects the request and the user has the one-line report.
 
 On "standup" (or "daily", "scrum update"), write nothing and output, in `Output language`:
 
-- **Yesterday:** lines from the most recent logged day **before today**, rewritten as short phrases. Skip `note` lines that are not about work. No earlier logged day → say nothing was logged and offer backfill (`workflows/backfill.md`). Never fill it from today.
-- **Today:** items in `### Doing`, then the first two items of `### Next`.
-- **Blockers:** `### Waiting` items with days waited ("waiting on infra for prod SA, 5 days"), plus `blocked |` lines from today and that most recent day that are not already listed as a Waiting item.
+- **Yesterday:** first drop `Idea:` lines, `Started` lines and notes that are not about work; then take the lines from the most recent day **before today** with a line that survives, from every block of any sprint, grouped by task title (with the ticket id in front), rewritten as short phrases. Label it with its date when that day is not the previous working day ("Last logged (2026-12-30):"). No earlier dated line → say nothing was logged and offer backfill (`workflows/backfill.md`). Never fill it from today.
+- **Today:** doing tasks, then the first two not-started tasks.
+- **Blockers:** waiting tasks with days since `Since` ("waiting on infra team for prod service account, 20 days"), plus `Blocked:` lines from today and that most recent day on tasks that are not waiting.
 
-Keep card numbers, as plain numbers without the link, at the front of the items they belong to. Keep it pasteable: three labeled lines or short bullet groups, no headings. An empty part says `none`.
+Keep ticket ids, as plain ids without the link, at the front of the items they belong to. Keep it pasteable: three labeled lines or short bullet groups, no headings. An empty part says `none`.
 
 Done when the user has the standup text and the file is unchanged.
 
 ## 6. Sprints and months
 
 - **Sprint number and dates** from config: sprint `k` starts at `Sprint 1 start + (k − 1) × length` (k may be ≤ 0 for dates before sprint 1); end = start + length − 1 calendar day.
-- **New sprint:** on the first log line written on or after a sprint's start date, add `## Sprint N — start to end` above the previous sprint, then ask for a one-line goal — only for the current sprint, never for a past sprint created by backfill. Skipped → no `Goal:` line.
-- **No sprints configured:** use `## YYYY-MM` for the month of the day being written.
-- **Writing to a past day** (backfill): insert its sprint/month and day headings in date order, newest first, not at the top.
+- **Rollover:** on the first write on or after the current sprint's start date when its heading does not exist yet:
+  1. Add `## Sprint N — start to end` above the newest sprint. Finish steps 2–3 and the user's request first, then ask for a one-line goal and add it after the heading when given (skipped → no `Goal:` line); the question never holds up the request.
+  2. For each block in the newest earlier sprint whose status is not started, doing or waiting: a not-started block with no dated lines and no block in an earlier sprint → move it whole into the new sprint (keeping not-started order); otherwise set its status to `<carried over word> → Sprint N` and open a block in the new sprint with the same title, ticket, status and the fields `Waiting on:`, `Since:` and `Updated:` when present (carried as they are). No dated line is ever copied, and no `Started` line is added.
+  3. Several sprints skipped → roll straight into the current sprint; create no empty sprints in between.
+- **No sprints configured:** the same at the first write in a new month, with `## YYYY-MM`.
+- **Writing to a past sprint** (backfill): see `workflows/backfill.md`; missing sprint headings are inserted in date order, newest first, never at the top unless newest.
 
 ## 7. Workflows
 
 | When | Open |
 |---|---|
-| Config missing, log missing, or the user wants to change path, sprint settings or language | `workflows/setup.md` |
+| Config missing, log missing, or the user wants to change path, sprint settings, language, tracker or status words | `workflows/setup.md` |
 | Fill in days that were not logged, from git, GitHub or Azure DevOps | `workflows/backfill.md` |

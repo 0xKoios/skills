@@ -14,11 +14,17 @@ The agent has no memory between chats; this file is how it finds the log. Values
   (`YYYY-MM-DD`, the start of sprint 1 as the team counts it — setup works it out from the current sprint's number and start; needed only with a sprint length)
 - Output language: English
   (language for standups and other text meant for other people; log lines stay as typed)
+- Status words: Next / Doing / Waiting on / Done / Dropped / Carried over
+  (six words, in this order: not started / doing / waiting / done / dropped / carried over; chosen in setup from a preset or typed by the user)
 
-## Azure DevOps and backfill sources (collected on first need)
+## Tracker and backfill sources (collected on first need)
 
+- Tracker: not set yet
+  (`Azure DevOps`, `Jira`, `GitHub Issues`, another name, or `none`; asked with Ticket link the first time a ticket is written)
+- Ticket link: not set yet
+  (a URL with `{id}` where the ticket id goes, e.g. `https://dev.azure.com/contoso/Migration/_workitems/edit/{id}`, `https://contoso.atlassian.net/browse/{id}`, `https://github.com/contoso/etl/issues/{id}`; `none` = tickets are written as bare ids)
 - Repos: not set yet
   (absolute paths to scan, comma-separated: a git repo, or a parent folder whose child and grandchild repos are all scanned; `not set yet` → current repo)
 - ADO org: not set yet
-  (e.g. `https://dev.azure.com/contoso`; asked with ADO project on the first backfill or the first card; `none` = skipped: cards are written without a link, backfill uses the `az devops configure` default)
+  (only when Tracker is `Azure DevOps`, for title lookup and backfill; e.g. `https://dev.azure.com/contoso`; `none` = skipped: backfill uses the `az devops configure` default)
 - ADO project: not set yet
