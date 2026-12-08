@@ -69,23 +69,59 @@ No git either? On GitHub, use **Code → Download ZIP** and copy the folder by h
 
 ## Skills
 
-| Skill | Reach for it when |
-|---|---|
-| [`work-log`](skills/work-log/) | Todo list and short daily log in one markdown file, grouped by sprint and day, all from chat. Standup in one request; "where was I"; backfill forgotten days from git, GitHub and Azure DevOps. |
-| [`brag-docs`](skills/brag-docs/) | Brag document (`brag.md`) of action → result → evidence entries — `brag-summarize` (from a work log), `brag-capture`, `brag-backfill`, `brag-review` (STAR review pack). |
+### [`work-log`](skills/work-log/)
 
-Each works alone. Together, `work-log` is the raw daily record and `brag-docs` summarizes it into entries a sprint at a time.
+Your todo list and a short daily log in one markdown file, grouped by sprint and day. You drive it from chat and never open the file.
+
+- **Todo:** add, start, wait, done, drop. Cards can be linked to Azure DevOps.
+- **Log:** what you did, decided or got blocked on, one line each.
+- **Standup:** yesterday, today and blockers in one request.
+- **"Where was I":** what you're on, what's waiting, what's next.
+- **Backfill:** fill in forgotten days from git, GitHub and Azure DevOps.
+
+### [`brag-docs`](skills/brag-docs/)
+
+A brag document (`brag.md`) of entries written as action → result → evidence, ready for a performance review.
+
+- **`brag-summarize`:** turn a sprint of your work log into entries.
+- **`brag-capture`:** write one accomplishment down now.
+- **`brag-backfill`:** recover a past period from memory, git, GitHub and Azure DevOps.
+- **`brag-review`:** build a review pack with STAR stories.
+
+Use either one on its own, or both: `work-log` holds what you did each day, and `brag-docs` turns each sprint of it into review-ready entries.
 
 ## Edit a skill
 
-**Link** a clone into the agent's skills folder so edits land in this repo:
+To change a skill and try it right away, point your agent at a clone of this repo instead of an installed copy. Every edit you save is live in the next chat, and it is already in git, ready to commit.
+
+1. **Clone the repo:**
+
+   ```bash
+   git clone https://github.com/0xKoios/skills ~/code/skills
+   ```
+
+2. **Remove any installed copy** of the skill, so the agent loads only your clone: delete its folder from your agent's skills folder (the one in step 3), or, for the plugin, run `copilot plugin uninstall koios-skills`.
+
+3. **Link the skill into your agent's skills folder:**
+
+   ```bash
+   ln -s ~/code/skills/skills/work-log ~/.claude/skills/work-log
+   ```
+
+   Swap in your agent's folder: `~/.copilot/skills/`, `~/.cursor/skills/`. On Windows, use a junction (no admin rights needed):
+
+   ```bat
+   mklink /J %USERPROFILE%\.copilot\skills\work-log C:\code\skills\skills\work-log
+   ```
+
+4. **Check it loaded:** start a new chat and ask the agent which skills it has.
+
+Before you open a pull request, run the same checks as CI:
 
 ```bash
-git clone https://github.com/0xKoios/skills ~/code/skills
-ln -s ~/code/skills/skills/brag-docs ~/.claude/skills/brag-docs
+bash scripts/validate-repo.sh
+uvx --from skills-ref==0.1.1 agentskills validate skills/work-log
 ```
-
-Other agents use the same idea with their skills path (`~/.cursor/skills/<name>`, `~/.copilot/skills/<name>`). Done when the agent loads this clone as its only copy of that skill — clear any prior `npx skills` install of the same name, then link.
 
 ## License
 
