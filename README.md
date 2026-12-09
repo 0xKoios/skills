@@ -116,6 +116,8 @@ To change a skill and try it right away, point your agent at a clone of this rep
 
 4. **Check it loaded:** start a new chat and ask the agent which skills it has.
 
+Changed anything under `skills/`? Bump `version` in `plugin.json` and `.github/plugin/marketplace.json` (both places, same value); CI fails without it.
+
 Before you open a pull request, run the same checks as CI:
 
 ```bash

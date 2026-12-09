@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # version-bump check compares with origin/main
       - name: Repo structure and plugin manifests
         run: bash scripts/validate-repo.sh
       - uses: astral-sh/setup-uv@v10.4.2
