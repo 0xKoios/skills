@@ -144,7 +144,7 @@ Two kinds of text reach the file: **dictated** (the user's own words and task ch
   6. Anything else — a link, `Off` for leave (dated on the day off, `Off (half day)` when partial), an `Idea:` not about a task → `### Notes`.
 - **Kinds of work:**
   - Something to do later ("need to…", "want to try…") is a not-started task; a vague wish is an `Idea:`.
-  - On-call is one task per rotation, `On-call week of YYYY-MM-DD` (the rotation's first day, else the Monday of this week), doing, with a line per page. A rotation ends 7 days after that date unless the user says otherwise; an ended rotation still doing gets status done (no line added) at rollover or when the user logs the next on-call line.
+  - On-call is one task per rotation, `On-call week of YYYY-MM-DD` (the rotation's first day, else the Monday of this week), doing, with a line per page. The last day of a rotation is that date + 6 unless the user says otherwise; a rotation past its last day is an ended rotation, and an ended rotation still doing gets status done (no line added) at rollover or when the user logs the next on-call line.
   - Log routine ceremonies (standups, planning, retros) and admin (expenses, access requests) only when the user asks or something was decided.
   - Log a 1:1 only when asked, as its decisions and action items in `### Meetings`.
 - **Ideas** ("what ideas are open") → list `Idea:` title lines, newest first, each with its date and task title (or Notes). Write nothing.
