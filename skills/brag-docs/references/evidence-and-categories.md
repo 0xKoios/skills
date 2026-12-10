@@ -54,6 +54,7 @@ Optional on capture; useful to group backfill drafts. Pick one primary tag per e
 | **collaboration** | Cross-team work, mentoring, reviews, unblocking |
 | **infra** | Platforms, CI, observability, tooling for others |
 | **docs** | Runbooks, ADRs, guides, onboarding material |
+| **growth** | Skills learned, courses, reading that changed how you work |
 | **other** | Everything else |
 
 ## Entry one-liner format

@@ -54,8 +54,11 @@ Status: **Waiting on** · Waiting on: infra team · Since: 2026-12-18
 ### Fix failed nightly load
 Status: **Next** · Ticket: [4840]
 
-### Misc
+### Collaboration
 - 2027-01-06 helped BI team with a slow query: no partition filter
+
+### Learned
+- 2027-01-07 dbt `--defer` reuses prod state, so no full build is needed
 
 ## Sprint 4 — 2026-12-22 to 2027-01-04
 Goal: DQ checks + start inventory
@@ -78,9 +81,9 @@ Status: **Done** · Ticket: [4815]
 [4840]: https://dev.azure.com/contoso/Migration/_workitems/edit/4840
 ````
 
-- **Fixed headings, always in English:** `# Work Log`; `## Sprint N — YYYY-MM-DD to YYYY-MM-DD` with an optional `Goal: <text>` line; `### <task title>`; `### Misc`. You find your place by these; never rename or translate them.
+- **Fixed headings, always in English:** `# Work Log`; `## Sprint N — YYYY-MM-DD to YYYY-MM-DD` with an optional `Goal: <text>` line; `### <task title>`; and the sections `### Meetings`, `### Collaboration`, `### Learned`, `### Notes`. You find your place by these; never rename or translate them.
 - **No sprints configured** (`Sprint length (days)` or `Sprint 1 start` is `not set yet`): use `## YYYY-MM` instead of `## Sprint N — …`, with no `Goal:` line. Everything below about sprints applies to months.
-- **Order:** newest sprint first. Inside a sprint: tasks by status — doing, waiting, not started, then done / dropped / carried over as one group — and `### Misc` last (added with its first line). The order of not-started tasks is their priority (top first); otherwise keep the existing order.
+- **Order:** newest sprint first. Inside a sprint: tasks by status — doing, waiting, not started, then done / dropped / carried over as one group — then the sections in the order `### Meetings`, `### Collaboration`, `### Learned`, `### Notes`, each added with its first line and never carried to a new sprint. An old `### Misc` is read as `### Notes`; new lines never go there. The order of not-started tasks is their priority (top first); otherwise keep the existing order.
 - **Task block:** `### <title>`, one field line, then dated lines oldest first. Titles are unique within a sprint.
 - **Field line:** fields joined by ` · `; `Status: **<word>**` first, then only the ones that apply, in this order: `Waiting on: <who or what>` and `Since: YYYY-MM-DD` (only while waiting), `Ticket: [id]`, `Updated: YYYY-MM-DD` (the last time the user posted an update into the ticket). Read `|` or `-` between fields too.
 - **Status words:** six fixed meanings — not started, doing, waiting, done, dropped, carried over — shown with the words in `Status words` from config (default `Next / Doing / Waiting on / Done / Dropped / Carried over`). Carried over is always written `<word> → Sprint N` (or `→ YYYY-MM`). A status is read only after `Status:`; a line prefix only after a date, so a word like `Blocked` can be both.
@@ -102,7 +105,7 @@ Status: **Done** · Ticket: [4815]
 | **Log is append-only** | Dated lines and their details are added, never changed or deleted unless the user asks. Field lines and block order change freely. |
 | **Current sprint only** | New lines go to a block in the current sprint (or month). A past sprint changes only through backfill and the carried-over status at rollover. |
 | **Moves keep every line** | Moving a block (status change, reorder, rollover) moves the heading, field line and all its dated lines with their details: it goes to the end of its new group (not-started tasks keep their priority order; a block set to carried over stays where it is); count them before and after; the block must have the same number of lines in its new place. |
-| **Repair in place** | A fixed heading, the `### Misc` heading over Misc lines, or a link definition is missing (the file was hand-edited) → recreate it in its fixed place. Never append at the end of the file instead. |
+| **Repair in place** | A fixed heading, a section heading over its lines, or a link definition is missing (the file was hand-edited) → recreate it in its fixed place. Never append at the end of the file instead. |
 | **Ambiguous target** | A request matches more than one task ("done DQ" with two DQ tasks) → ask which one and change nothing until answered. Exception: "done" or "wait" with exactly one match among doing tasks takes that one. |
 
 ## 4. Daily operations
@@ -116,14 +119,22 @@ Status: **Done** · Ticket: [4815]
 - **Start** → status doing, and a line `- <today> Started`.
 - **Wait / blocked on someone** → status waiting, `Waiting on: <who or what>`, `Since: <today>`, and a `Blocked: <what it waits on>` line. No matching task → open a new waiting block in the user's words.
 - **Unblocked** (they got what they waited for: "infra granted the SA", "unblocked") → status doing, remove `Waiting on:` and `Since:`, and add a plain line saying what unblocked it. Any status change away from waiting removes `Waiting on:` and `Since:`, except carried over: a carried-over block keeps `Waiting on:` and `Since:` as a record.
-- **Done** → "done <task>" closes the task: status done and a `Delivered: <what they said was done, or the title>` line. Then ask **once**: "What changed, or how could someone see it?" Add the answer as `→ result → evidence`; no answer → leave the line as is. A step finished inside a task ("finished the null rule for 4821") is only a `Delivered:` line; the task stays open. Unsure which one they meant → ask. Nothing matches → open a block with status done and that line.
+- **Done** → "done <task>" closes the task: status done and a `Delivered: <what they said was done, or the title>` line. Then, unless their words already state a result, ask **once**: "What changed, or how could someone see it?" Add the answer as `→ result → evidence`; no answer → leave the line as is. A step finished inside a task ("finished the null rule for 4821") is only a `Delivered:` line; the task stays open. Unsure which one they meant → ask. Nothing matches → open a block with status done and that line.
 - **Drop** → status dropped and a `Dropped: <reason>` line (`Dropped:` alone when no reason is given).
-- **Note / decision / blocker / idea** the user states → one entry with the matching prefix (none for a note; see **Entries** in §2) in the task it is about; not about any task → in `### Misc`.
+- **Note / decision / blocker / idea / meeting** the user states → one entry with the matching prefix (none for a note; see **Entries** in §2), placed by the first rule that fits:
+  1. About an existing task → that task (a meeting about it too).
+  2. Work that will take more than a day, has a result, could get blocked, or is a second line about the same thing as a line in the current sprint's `### Notes` → a task, with no ticket if it has none (start it unless it is for later). Moving that earlier line into it needs the user's yes (lines in past sprints never move); ask in the report. Not sure whether it is a task → ask once: "New task, or a note?"
+  3. A meeting → `### Meetings`.
+  4. Done for or with other people — helping, reviewing, mentoring, pairing, interviewing, improving a team process → `### Collaboration`.
+  5. Something learned — read, studied, a new skill or tool, a gotcha → `### Learned`.
+  6. Anything else — a link, `Off` for leave (dated on the day off, `Off (half day)` when partial), an `Idea:` not about a task → `### Notes`.
+  Lines in a section are kept oldest first.
+  Something to do later ("need to…", "want to try…") is a not-started task; a vague wish is an `Idea:`. On-call is one task per rotation (`On-call week of YYYY-MM-DD`, the rotation's first day, else the Monday of this week; doing) with a line per page. Do not log routine ceremonies (standups, planning, retros) or admin (expenses, access requests) unless the user asks or something was decided. Log a 1:1 only when asked: decisions and action items in `### Meetings`, never what was said.
 - **"Log what we just did"** → one entry per task the session touched: a title line, then details — what was found, what was decided (as `Decided:` sub-bullets), what is still open, and a diagram when it explains better than words — then **Confirm rewrites**.
-- **Meeting notes / MoM** ("log this meeting for 4821", then notes, usually recalled from memory) → rewrite them as one `Meeting: <topic> (<people>)` title line with details in this order, leaving out parts the user did not mention: what was discussed or found, `Decided:` points, `Action items` (who, what, by when). Names, dates and numbers only from what the user said; relative dates ("this Friday") become full dates you show; anything unclear → ask once, then leave it out. Put it in the task it is about, else in Misc, then **Confirm rewrites**. In the same message offer, without writing it yet, each of the user's own action items as a new not-started task, titled with its due date when given (`Add retry with backoff (by YYYY-MM-DD)`) and no ticket of its own; other people's action items and the decisions stay in the meeting only. "Keep it as I wrote it" → store their text as details unchanged under a title line.
+- **Meeting notes / MoM** ("log this meeting for 4821", then notes, usually recalled from memory) → rewrite them as one `Meeting: <topic> (<people>)` title line with details in this order, leaving out parts the user did not mention: what was discussed or found, `Decided:` points, `Action items` (who, what, by when). Names, dates and numbers only from what the user said; relative dates ("this Friday") become full dates you show; anything unclear → ask once, then leave it out. Put it in the task it is about, else in `### Meetings`, then **Confirm rewrites**. In the same message offer, without writing it yet, each of the user's own action items as a new not-started task, titled with its due date when given (`Add retry with backoff (by YYYY-MM-DD)`) and no ticket of its own; other people's action items and the decisions stay in the meeting only. "Keep it as I wrote it" → store their text as details unchanged under a title line.
 - **Task status** ("how far is 4821", "4821 ไปถึงไหนแล้ว") → the task's status and fields from its newest block, then every dated line from all its blocks, oldest first, then the ticket link once; details are shown under their line. Reply in `Output language`; quoted lines stay as typed. Write nothing.
 - **Ticket update draft** ("draft a comment for 4821") → from all the task's blocks, take the lines dated on or after the newest `Updated:` among them (all lines when there is none), skipping `Started`; none → say there is nothing new since that date. Use details as source too, but never copy a diagram. Write a short update for the team in `Output language` and show it for the user to paste into the ticket. It may propose a change to the ticket (scope, acceptance criteria) from an `Idea:` or `Decided:` line; you never edit the ticket. You never post to the tracker yourself, even if asked: say so and hand over the text. When the user says they posted it → set `Updated: <today>` on the task's current block and report it in one line.
-- **Ideas** ("what ideas are open") → list `Idea:` title lines, newest first, each with its date and task title (or Misc). Write nothing.
+- **Ideas** ("what ideas are open") → list `Idea:` title lines, newest first, each with its date and task title (or Notes). Write nothing.
 - **"Where was I" / "what's pending"** → doing tasks, waiting tasks with days since `Since`, the first three not-started tasks, and the latest three dated lines (title line only, skipping `Idea:` and `Started`). Write nothing.
 
 Done when the file reflects the request and the user has the one-line report.
@@ -132,8 +143,8 @@ Done when the file reflects the request and the user has the one-line report.
 
 On "standup" (or "daily", "scrum update"), write nothing and output, in `Output language`:
 
-- **Yesterday:** first drop `Idea:` lines, `Started` lines and notes that are not about work; then take the lines from the most recent day **before today** with a line that survives, from every block of any sprint, grouped by task title (with the ticket id in front), rewritten as short phrases from the title line only. Label it with its date when that day is not the previous working day ("Last logged (2026-12-30):"). No earlier dated line → say nothing was logged and offer backfill (`workflows/backfill.md`). Never fill it from today.
-- **Today:** doing tasks, then the first two not-started tasks.
+- **Yesterday:** first drop `Idea:` lines, `Started` lines and notes that are not about work; then take the lines from the most recent day **before today** with a line that survives, from every block of any sprint plus `### Meetings` and `### Collaboration` (not `### Learned` or `### Notes`), grouped by task title (with the ticket id in front), rewritten as short phrases from the title line only. Label it with its date when that day is not the previous working day ("Last logged (2026-12-30):"). No earlier dated line → say nothing was logged and offer backfill (`workflows/backfill.md`). Never fill it from today.
+- **Today:** doing tasks, then the first two not-started tasks; an `Off` line dated today → just say they are on leave today (`Off (half day)` → say so, then list as usual).
 - **Blockers:** waiting tasks with days since `Since` ("waiting on infra team for prod service account, 20 days"), plus `Blocked:` lines from today and that most recent day on tasks that are not waiting.
 
 Keep ticket ids, as plain ids without the link, at the front of the items they belong to. Keep it pasteable: three labeled lines or short bullet groups, no headings. An empty part says `none`.
@@ -147,6 +158,7 @@ Done when the user has the standup text and the file is unchanged.
   1. Add `## Sprint N — start to end` above the newest sprint. Finish steps 2–3 and the user's request first, then ask for a one-line goal and add it after the heading when given (skipped → no `Goal:` line); the question never holds up the request.
   2. For each block in the newest earlier sprint whose status is not started, doing or waiting: a not-started block with no dated lines and no block in an earlier sprint → move it whole into the new sprint (keeping not-started order); otherwise set its status to `<carried over word> → Sprint N` and open a block in the new sprint with the same title, ticket, status and the fields `Waiting on:`, `Since:` and `Updated:` when present (carried as they are). No dated line is ever copied, and no `Started` line is added.
   3. Several sprints skipped → roll straight into the current sprint; create no empty sprints in between.
+  Sections (`### Meetings`, `### Collaboration`, `### Learned`, `### Notes`) stay in their sprint.
 - **No sprints configured:** the same at the first write in a new month, with `## YYYY-MM`.
 - **Writing to a past sprint** (backfill): see `workflows/backfill.md`; missing sprint headings are inserted in date order, newest first, never at the top unless newest.
 
