@@ -38,6 +38,6 @@ Goal: fill in days the user did not log, from the work they left behind in git, 
 2. Insert each line into its block in date order among the existing lines. A missing sprint/month heading is created in **date order** (newest first) between its neighbours — never at the top of the log unless it is the newest. A new block goes in its status group (`../SKILL.md` §2); a new ticket gets its link definition.
 3. Report in one line how many lines went to which sprints and tasks.
 
-Writing is a write like any other: if the current sprint's heading is missing, run rollover (`../SKILL.md` §6) as part of it.
+Writing is a write like any other: if the current sprint's heading is missing, run rollover (`rollover.md`) as part of it.
 
 Done when the agreed range is written, the user declined, or no source had anything for the range (say so).
