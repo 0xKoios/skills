@@ -29,7 +29,7 @@ Goal: fill in days the user did not log, from the work they left behind in git, 
 6. **Text**: the PR or work-item title, plus a short detail from commit messages if it adds something; references after `→`: `→ PR #15`, or `→ commit 98358fc` (short hash) for commits that are not part of a PR. Commits that are part of a PR get the PR reference only. Numbers only if the source contains them. Backfilled `Delivered:` lines do not trigger the "what changed" question from `../SKILL.md` §4.
 7. **Placement**: each line goes into its task's block in the sprint that contains its date (or month, per `../SKILL.md` §2); unmatched lines: a merged PR or closed work item becomes its own task block titled from it (status done), anything else goes to that sprint's `### Notes`. A missing block is created with the task's title and ticket (a work item's own title when the task is new) and a status:
    - `Done` when the sources show the task merged or closed inside that sprint;
-   - otherwise `Carried over → Sprint N` (or `→ YYYY-MM`), where N is the next sprint that already has a block of this task, or else the current sprint — then also open a block for it in the current sprint (status doing, no lines) if none exists. Sprints in between get no empty blocks.
+   - otherwise `Carried over → Sprint N` (or `→ YYYY-MM`), where N is the next sprint that already has a block of this task (including blocks created in this same backfill — place the newest sprint's lines first), or else the current sprint — then also open a block for it in the current sprint (status doing, no lines) if none exists. Sprints in between get no empty blocks.
    Use the configured status words for these.
 
 ## Confirm and write

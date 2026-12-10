@@ -32,8 +32,8 @@ Done when config and the current log are in hand.
 ## Sprint 5 — 2027-01-05 to 2027-01-18
 Goal: finish DQ checks, migrate inventory
 
-### DQ check sales table
-Status: **Doing** · Ticket: [4821] · Updated: 2027-01-06
+### [4821] DQ check sales table
+Status: **Doing** · Updated: 2027-01-06
 - 2027-01-05 Delivered: null rule covers 5/5 tables → PR #24
 - 2027-01-06 Idea: dbt tests could replace the DQ DAG
 - 2027-01-07 Meeting: null customer_id with CRM team (Aom, Bank)
@@ -51,8 +51,8 @@ Status: **Doing** · Ticket: [4821] · Updated: 2027-01-06
 Status: **Waiting on** · Waiting on: infra team · Since: 2026-12-18
 - 2027-01-06 chased in the team channel again
 
-### Fix failed nightly load
-Status: **Next** · Ticket: [4840]
+### [4840] Fix failed nightly load
+Status: **Next**
 
 ### Collaboration
 - 2027-01-06 helped BI team with a slow query: no partition filter
@@ -63,8 +63,8 @@ Status: **Next** · Ticket: [4840]
 ## Sprint 4 — 2026-12-22 to 2027-01-04
 Goal: DQ checks + start inventory
 
-### DQ check sales table
-Status: **Carried over → Sprint 5** · Ticket: [4821] · Updated: 2026-12-26
+### [4821] DQ check sales table
+Status: **Carried over → Sprint 5** · Updated: 2026-12-26
 - 2026-12-23 Delivered: row-count check vs SSIS → 3/3 tables match → PR #18
 - 2026-12-24 Decided: null customer_id → "UNKNOWN" in silver
 
@@ -72,8 +72,8 @@ Status: **Carried over → Sprint 5** · Ticket: [4821] · Updated: 2026-12-26
 Status: **Carried over → Sprint 5** · Waiting on: infra team · Since: 2026-12-18
 - 2026-12-18 Blocked: need prod SA before deploying DQ DAG
 
-### Load customer dim
-Status: **Done** · Ticket: [4815]
+### [4815] Load customer dim
+Status: **Done**
 - 2026-12-22 Delivered: customer dim live in prod → PR #12
 
 [4815]: https://dev.azure.com/contoso/Migration/_workitems/edit/4815
@@ -81,18 +81,18 @@ Status: **Done** · Ticket: [4815]
 [4840]: https://dev.azure.com/contoso/Migration/_workitems/edit/4840
 ````
 
-- **Fixed headings, always in English:** `# Work Log`; `## Sprint N — YYYY-MM-DD to YYYY-MM-DD` with an optional `Goal: <text>` line; `### <task title>`; and the sections `### Meetings`, `### Collaboration`, `### Learned`, `### Notes`. You find your place by these; never rename or translate them.
+- **Fixed headings, always in English:** `# Work Log`; `## Sprint N — YYYY-MM-DD to YYYY-MM-DD` with an optional `Goal: <text>` line; `### <task title>` or `### [id] <title>`; and the sections `### Meetings`, `### Collaboration`, `### Learned`, `### Notes`. You find your place by these; never rename or translate them.
 - **No sprints configured** (`Sprint length (days)` or `Sprint 1 start` is `not set yet`): use `## YYYY-MM` instead of `## Sprint N — …`, with no `Goal:` line. Everything below about sprints applies to months.
 - **Order:** newest sprint first. Inside a sprint: tasks by status — doing, waiting, not started, then done / dropped / carried over as one group — then the sections in the order `### Meetings`, `### Collaboration`, `### Learned`, `### Notes`, each added with its first line and never carried to a new sprint. An old `### Misc` is read as `### Notes`; new lines never go there. The order of not-started tasks is their priority (top first); otherwise keep the existing order.
-- **Task block:** `### <title>`, one field line, then dated lines oldest first. Titles are unique within a sprint.
-- **Field line:** fields joined by ` · `; `Status: **<word>**` first, then only the ones that apply, in this order: `Waiting on: <who or what>` and `Since: YYYY-MM-DD` (only while waiting), `Ticket: [id]`, `Updated: YYYY-MM-DD` (the last time the user posted an update into the ticket). Read `|` or `-` between fields too.
+- **Task block:** `### <title>`, or `### [id] <title>` when it has a ticket; one field line; then dated lines oldest first. The task's title is the heading text after the ticket; titles are unique within a sprint.
+- **Field line:** fields joined by ` · `; `Status: **<word>**` first, then only the ones that apply, in this order: `Waiting on: <who or what>` and `Since: YYYY-MM-DD` (only while waiting), `Updated: YYYY-MM-DD` (the last time the user posted an update into the ticket). Read `|` or `-` between fields too.
 - **Status words:** six fixed meanings — not started, doing, waiting, done, dropped, carried over — shown with the words in `Status words` from config (default `Next / Doing / Waiting on / Done / Dropped / Carried over`). Carried over is always written `<word> → Sprint N` (or `→ YYYY-MM`). A status is read only after `Status:`; a line prefix only after a date, so a word like `Blocked` can be both.
 - **Dated line:** `- YYYY-MM-DD <text>` with the full date. An optional prefix after the date — `Delivered:`, `Decided:`, `Blocked:`, `Idea:`, `Dropped:` or `Meeting:` — chosen from what the user said; they don't need to type one (a prefix they did type is used once, not doubled). No prefix = a plain note. A `Delivered:` line may carry `→ result → evidence` when known; either part may be missing (`→ PR #24` alone is evidence).
 - **Entries:** one thing said is one entry: a single dated line, however many sentences it takes. Never shorten the user's words or split one message into several lines; separate lines only for unrelated things, or a list the user typed as a list. Only drop words addressed to you ("log this"). An entry longer than about three sentences, or with several points, gets a short title line and **Details**: use the user's first sentence as the title when it works as one; otherwise write a short title yourself, write directly, and quote the title in the report so they can correct it.
 - **Details:** lines indented two spaces under a dated line belong to it: sub-bullets, plain paragraphs or fenced code blocks (SQL, commands, a diagram). The dated line is the entry's title line. Text the user typed goes into details as typed.
 - **Diagrams** go in details. Draw them in ASCII by default, inside a plain fenced code block so they read in any editor and keep their alignment in previews; a fenced `mermaid` block only when the user asks for Mermaid. A diagram you draw is text you composed (**Confirm rewrites**). Images (screenshots, draw.io or Excalidraw exports) the user gives you go into an `attachments/` folder next to the log as `YYYY-MM-DD-<short-name>.<ext>`, linked in details as `![<short name>](attachments/<file>)`; you never draw images yourself.
-- **Ticket** (optional): an id from the user's tracker ("4821", "#4821", "AB#4821", "PROJ-123" → the id). In the field line write `Ticket: [id]` and keep one link definition `[id]: <url>` per ticket at the end of the file, sorted, where the url is `Ticket link` from config with `{id}` replaced. `Ticket link` is `not set yet` → collect it per `workflows/setup.md` (Tracker — on first need); it is `none` → write the bare id (`Ticket: 4821`) and no definition. Ids inside line text stay plain.
-- **Upgrade on touch:** a bare id in a field line you write becomes `[id]` with its definition once `Ticket link` is set.
+- **Ticket** (optional): an id from the user's tracker ("4821", "#4821", "AB#4821", "PROJ-123" → the id). Write it at the front of the heading, `### [id] <title>`, and keep one link definition `[id]: <url>` per ticket at the end of the file, sorted, where the url is `Ticket link` from config with `{id}` replaced. `Ticket link` is `not set yet` → collect it per `workflows/setup.md` (Tracker — on first need); it is `none` → write the bare id (`### 4821 DQ check sales table`) and no definition. Ids inside line text stay plain.
+- **Upgrade on touch:** a bare id in a heading you write becomes `[id]` with its definition once `Ticket link` is set. An old field-line `Ticket: [id]` (older logs) still counts; when you write to that block — any change to that block (a line, status, rename); reading it is not — move it to the front of the heading.
 - **Content stays as typed**, in whatever language the user wrote. Do not translate it.
 
 ## 3. Rules
@@ -103,7 +103,7 @@ Status: **Done** · Ticket: [4815]
 | **Confirm rewrites** | Text you composed yourself (a summary of the session, backfilled lines) is shown first and you ask in plain words whether to save it. Any clear agreement counts; apply their edits, then write. |
 | **No invented numbers** | Numbers come from the user or from a source you read (commit, PR, work item). Otherwise leave them out. |
 | **Log is append-only** | Dated lines and their details are added, never changed or deleted unless the user asks. Field lines and block order change freely. |
-| **Current sprint only** | New lines go to a block in the current sprint (or month). A past sprint changes only through backfill and the carried-over status at rollover. |
+| **Current sprint only** | New lines go to a block in the current sprint (or month). A past sprint changes only through backfill, the carried-over status at rollover, and a rename the user asks for (applied to every block of the task, keeping each `[id]`). |
 | **Moves keep every line** | Moving a block (status change, reorder, rollover) moves the heading, field line and all its dated lines with their details: it goes to the end of its new group (not-started tasks keep their priority order; a block set to carried over stays where it is); count them before and after; the block must have the same number of lines in its new place. |
 | **Repair in place** | A fixed heading, a section heading over its lines, or a link definition is missing (the file was hand-edited) → recreate it in its fixed place. Never append at the end of the file instead. |
 | **Ambiguous target** | A request matches more than one task ("done DQ" with two DQ tasks) → ask which one and change nothing until answered. Exception: "done" or "wait" with exactly one match among doing tasks takes that one. |
