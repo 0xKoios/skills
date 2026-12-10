@@ -16,7 +16,7 @@ Ask one at a time; offer the default so the user can just agree.
    - Jira-like: To Do / In Progress / Blocked / Done / Won't Do / Carried over
    - Azure DevOps-like: To Do / Doing / Blocked / Done / Removed / Carried over
    - GitHub-like: Todo / In Progress / Blocked / Done / Not planned / Carried over
-   - or six words of their own, in that order.
+   - or six words of their own, in that order. A word may not contain `/` (it separates the words in config); ask again for one that does.
 
 ## Write
 
