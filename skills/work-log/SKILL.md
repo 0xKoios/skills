@@ -26,7 +26,7 @@ Done when config and the current log are in hand.
 
 ## 2. File format
 
-```markdown
+````markdown
 # Work Log
 
 ## Sprint 5 — 2027-01-05 to 2027-01-18
@@ -36,6 +36,16 @@ Goal: finish DQ checks, migrate inventory
 Status: **Doing** · Ticket: [4821] · Updated: 2027-01-06
 - 2027-01-05 Delivered: null rule covers 5/5 tables → PR #24
 - 2027-01-06 Idea: dbt tests could replace the DQ DAG
+- 2027-01-07 Meeting: null customer_id with CRM team (Aom, Bank)
+  - Cause: CRM export runs at 02:00, new customers finish syncing at 03:30
+    ```
+    02:00  CRM export ──► silver.sales   (new customers have no id yet)
+    03:30  CRM sync done
+    ```
+  - Decided: move the export to 04:00
+  - Action items:
+    - Bank: change the export schedule by 2027-01-08
+    - me: check that Monday's load (2027-01-11) has no nulls
 
 ### Prod service account
 Status: **Waiting on** · Waiting on: infra team · Since: 2026-12-18
@@ -66,7 +76,7 @@ Status: **Done** · Ticket: [4815]
 [4815]: https://dev.azure.com/contoso/Migration/_workitems/edit/4815
 [4821]: https://dev.azure.com/contoso/Migration/_workitems/edit/4821
 [4840]: https://dev.azure.com/contoso/Migration/_workitems/edit/4840
-```
+````
 
 - **Fixed headings, always in English:** `# Work Log`; `## Sprint N — YYYY-MM-DD to YYYY-MM-DD` with an optional `Goal: <text>` line; `### <task title>`; `### Misc`. You find your place by these; never rename or translate them.
 - **No sprints configured** (`Sprint length (days)` or `Sprint 1 start` is `not set yet`): use `## YYYY-MM` instead of `## Sprint N — …`, with no `Goal:` line. Everything below about sprints applies to months.
@@ -74,7 +84,10 @@ Status: **Done** · Ticket: [4815]
 - **Task block:** `### <title>`, one field line, then dated lines oldest first. Titles are unique within a sprint.
 - **Field line:** fields joined by ` · `; `Status: **<word>**` first, then only the ones that apply, in this order: `Waiting on: <who or what>` and `Since: YYYY-MM-DD` (only while waiting), `Ticket: [id]`, `Updated: YYYY-MM-DD` (the last time the user posted an update into the ticket). Read `|` or `-` between fields too.
 - **Status words:** six fixed meanings — not started, doing, waiting, done, dropped, carried over — shown with the words in `Status words` from config (default `Next / Doing / Waiting on / Done / Dropped / Carried over`). Carried over is always written `<word> → Sprint N` (or `→ YYYY-MM`). A status is read only after `Status:`; a line prefix only after a date, so a word like `Blocked` can be both.
-- **Dated line:** `- YYYY-MM-DD <text>` with the full date. An optional prefix after the date — `Delivered:`, `Decided:`, `Blocked:`, `Idea:` or `Dropped:` — chosen from what the user said; they don't need to type one (a prefix they did type is used once, not doubled). No prefix = a plain note. A `Delivered:` line may carry `→ result → evidence` when known; either part may be missing (`→ PR #24` alone is evidence).
+- **Dated line:** `- YYYY-MM-DD <text>` with the full date. An optional prefix after the date — `Delivered:`, `Decided:`, `Blocked:`, `Idea:`, `Dropped:` or `Meeting:` — chosen from what the user said; they don't need to type one (a prefix they did type is used once, not doubled). No prefix = a plain note. A `Delivered:` line may carry `→ result → evidence` when known; either part may be missing (`→ PR #24` alone is evidence).
+- **Entries:** one thing said is one entry: a single dated line, however many sentences it takes. Never shorten the user's words or split one message into several lines; separate lines only for unrelated things, or a list the user typed as a list. Only drop words addressed to you ("log this"). An entry longer than about three sentences, or with several points, gets a short title line and **Details**: use the user's first sentence as the title when it works as one; otherwise write a short title yourself, write directly, and quote the title in the report so they can correct it.
+- **Details:** lines indented two spaces under a dated line belong to it: sub-bullets, plain paragraphs or fenced code blocks (SQL, commands, a diagram). The dated line is the entry's title line. Text the user typed goes into details as typed.
+- **Diagrams** go in details. Draw them in ASCII by default, inside a plain fenced code block so they read in any editor and keep their alignment in previews; a fenced `mermaid` block only when the user asks for Mermaid. A diagram you draw is text you composed (**Confirm rewrites**). Images (screenshots, draw.io or Excalidraw exports) the user gives you go into an `attachments/` folder next to the log as `YYYY-MM-DD-<short-name>.<ext>`, linked in details as `![<short name>](attachments/<file>)`; you never draw images yourself.
 - **Ticket** (optional): an id from the user's tracker ("4821", "#4821", "AB#4821", "PROJ-123" → the id). In the field line write `Ticket: [id]` and keep one link definition `[id]: <url>` per ticket at the end of the file, sorted, where the url is `Ticket link` from config with `{id}` replaced. `Ticket link` is `not set yet` → collect it per `workflows/setup.md` (Tracker — on first need); it is `none` → write the bare id (`Ticket: 4821`) and no definition. Ids inside line text stay plain.
 - **Upgrade on touch:** a bare id in a field line you write becomes `[id]` with its definition once `Ticket link` is set.
 - **Content stays as typed**, in whatever language the user wrote. Do not translate it.
@@ -86,9 +99,9 @@ Status: **Done** · Ticket: [4815]
 | **Write directly** | Task changes and lines the user dictated are written at once, then reported in one line ("Started *DQ check sales table*."). No confirmation. |
 | **Confirm rewrites** | Text you composed yourself (a summary of the session, backfilled lines) is shown first and you ask in plain words whether to save it. Any clear agreement counts; apply their edits, then write. |
 | **No invented numbers** | Numbers come from the user or from a source you read (commit, PR, work item). Otherwise leave them out. |
-| **Log is append-only** | Dated lines are added, never changed or deleted unless the user asks. Field lines and block order change freely. |
+| **Log is append-only** | Dated lines and their details are added, never changed or deleted unless the user asks. Field lines and block order change freely. |
 | **Current sprint only** | New lines go to a block in the current sprint (or month). A past sprint changes only through backfill and the carried-over status at rollover. |
-| **Moves keep every line** | Moving a block (status change, reorder, rollover) moves the heading, field line and all its dated lines: it goes to the end of its new group (not-started tasks keep their priority order; a block set to carried over stays where it is); count them before and after; the block must have the same number of lines in its new place. |
+| **Moves keep every line** | Moving a block (status change, reorder, rollover) moves the heading, field line and all its dated lines with their details: it goes to the end of its new group (not-started tasks keep their priority order; a block set to carried over stays where it is); count them before and after; the block must have the same number of lines in its new place. |
 | **Repair in place** | A fixed heading, the `### Misc` heading over Misc lines, or a link definition is missing (the file was hand-edited) → recreate it in its fixed place. Never append at the end of the file instead. |
 | **Ambiguous target** | A request matches more than one task ("done DQ" with two DQ tasks) → ask which one and change nothing until answered. Exception: "done" or "wait" with exactly one match among doing tasks takes that one. |
 
@@ -105,12 +118,13 @@ Status: **Done** · Ticket: [4815]
 - **Unblocked** (they got what they waited for: "infra granted the SA", "unblocked") → status doing, remove `Waiting on:` and `Since:`, and add a plain line saying what unblocked it. Any status change away from waiting removes `Waiting on:` and `Since:`, except carried over: a carried-over block keeps `Waiting on:` and `Since:` as a record.
 - **Done** → "done <task>" closes the task: status done and a `Delivered: <what they said was done, or the title>` line. Then ask **once**: "What changed, or how could someone see it?" Add the answer as `→ result → evidence`; no answer → leave the line as is. A step finished inside a task ("finished the null rule for 4821") is only a `Delivered:` line; the task stays open. Unsure which one they meant → ask. Nothing matches → open a block with status done and that line.
 - **Drop** → status dropped and a `Dropped: <reason>` line (`Dropped:` alone when no reason is given).
-- **Note / decision / blocker / idea** the user states → one line with the matching prefix (none for a note) in the task it is about; not about any task → in `### Misc`.
-- **"Log what we just did"** → condense the current chat session into one to three lines (what was done, what was decided, what is still open) in the task they belong to, then **Confirm rewrites**.
-- **Task status** ("how far is 4821", "4821 ไปถึงไหนแล้ว") → the task's status and fields from its newest block, then every dated line from all its blocks, oldest first, then the ticket link once. Reply in `Output language`; quoted lines stay as typed. Write nothing.
-- **Ticket update draft** ("draft a comment for 4821") → from all the task's blocks, take the lines dated on or after the newest `Updated:` among them (all lines when there is none), skipping `Started`; none → say there is nothing new since that date. Write a short update for the team in `Output language` and show it for the user to paste into the ticket. It may propose a change to the ticket (scope, acceptance criteria) from an `Idea:` or `Decided:` line; you never edit the ticket. You never post to the tracker yourself, even if asked: say so and hand over the text. When the user says they posted it → set `Updated: <today>` on the task's current block and report it in one line.
-- **Ideas** ("what ideas are open") → list `Idea:` lines, newest first, each with its date and task title (or Misc). Write nothing.
-- **"Where was I" / "what's pending"** → doing tasks, waiting tasks with days since `Since`, the first three not-started tasks, and the latest three dated lines (skipping `Idea:` and `Started`). Write nothing.
+- **Note / decision / blocker / idea** the user states → one entry with the matching prefix (none for a note; see **Entries** in §2) in the task it is about; not about any task → in `### Misc`.
+- **"Log what we just did"** → one entry per task the session touched: a title line, then details — what was found, what was decided (as `Decided:` sub-bullets), what is still open, and a diagram when it explains better than words — then **Confirm rewrites**.
+- **Meeting notes / MoM** ("log this meeting for 4821", then notes, usually recalled from memory) → rewrite them as one `Meeting: <topic> (<people>)` title line with details in this order, leaving out parts the user did not mention: what was discussed or found, `Decided:` points, `Action items` (who, what, by when). Names, dates and numbers only from what the user said; relative dates ("this Friday") become full dates you show; anything unclear → ask once, then leave it out. Put it in the task it is about, else in Misc, then **Confirm rewrites**. In the same message offer, without writing it yet, each of the user's own action items as a new not-started task, titled with its due date when given (`Add retry with backoff (by YYYY-MM-DD)`) and no ticket of its own; other people's action items and the decisions stay in the meeting only. "Keep it as I wrote it" → store their text as details unchanged under a title line.
+- **Task status** ("how far is 4821", "4821 ไปถึงไหนแล้ว") → the task's status and fields from its newest block, then every dated line from all its blocks, oldest first, then the ticket link once; details are shown under their line. Reply in `Output language`; quoted lines stay as typed. Write nothing.
+- **Ticket update draft** ("draft a comment for 4821") → from all the task's blocks, take the lines dated on or after the newest `Updated:` among them (all lines when there is none), skipping `Started`; none → say there is nothing new since that date. Use details as source too, but never copy a diagram. Write a short update for the team in `Output language` and show it for the user to paste into the ticket. It may propose a change to the ticket (scope, acceptance criteria) from an `Idea:` or `Decided:` line; you never edit the ticket. You never post to the tracker yourself, even if asked: say so and hand over the text. When the user says they posted it → set `Updated: <today>` on the task's current block and report it in one line.
+- **Ideas** ("what ideas are open") → list `Idea:` title lines, newest first, each with its date and task title (or Misc). Write nothing.
+- **"Where was I" / "what's pending"** → doing tasks, waiting tasks with days since `Since`, the first three not-started tasks, and the latest three dated lines (title line only, skipping `Idea:` and `Started`). Write nothing.
 
 Done when the file reflects the request and the user has the one-line report.
 
@@ -118,7 +132,7 @@ Done when the file reflects the request and the user has the one-line report.
 
 On "standup" (or "daily", "scrum update"), write nothing and output, in `Output language`:
 
-- **Yesterday:** first drop `Idea:` lines, `Started` lines and notes that are not about work; then take the lines from the most recent day **before today** with a line that survives, from every block of any sprint, grouped by task title (with the ticket id in front), rewritten as short phrases. Label it with its date when that day is not the previous working day ("Last logged (2026-12-30):"). No earlier dated line → say nothing was logged and offer backfill (`workflows/backfill.md`). Never fill it from today.
+- **Yesterday:** first drop `Idea:` lines, `Started` lines and notes that are not about work; then take the lines from the most recent day **before today** with a line that survives, from every block of any sprint, grouped by task title (with the ticket id in front), rewritten as short phrases from the title line only. Label it with its date when that day is not the previous working day ("Last logged (2026-12-30):"). No earlier dated line → say nothing was logged and offer backfill (`workflows/backfill.md`). Never fill it from today.
 - **Today:** doing tasks, then the first two not-started tasks.
 - **Blockers:** waiting tasks with days since `Since` ("waiting on infra team for prod service account, 20 days"), plus `Blocked:` lines from today and that most recent day on tasks that are not waiting.
 
