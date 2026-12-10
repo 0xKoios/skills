@@ -52,10 +52,29 @@ if len(entries) != 1:
     bad.append(f"marketplace.json: needs exactly one entry named '{plugin.get('name')}'")
 elif entries[0].get("source", "").rstrip("/") not in (".", "./", ""):
     bad.append("marketplace.json: source must be the repo root ('./')")
+versions = {"plugin.json version": plugin.get("version"),
+            "marketplace.json metadata.version": market.get("metadata", {}).get("version")}
+if len(entries) == 1:
+    versions["marketplace.json plugins[].version"] = entries[0].get("version")
+if len(set(versions.values())) != 1:
+    bad.append("version fields must match: " + ", ".join(f"{k}={v}" for k, v in versions.items()))
 for b in bad:
     print("ERROR:", b)
 sys.exit(1 if bad else 0)
 PY
+
+# A change under skills/ needs a version bump, compared with the base branch
+base="${VERSION_BASE:-origin/main}"
+if git rev-parse --verify -q "$base^{commit}" >/dev/null; then
+  fork=$(git merge-base "$base" HEAD)
+  if [ -n "$(git diff --name-only "$fork" -- skills/)" ]; then
+    old=$(git show "$fork:plugin.json" 2>/dev/null | sed -n 's/.*"version": *"\([^"]*\)".*/\1/p')
+    new=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' plugin.json)
+    [ "$old" != "$new" ] || fail "skills/ changed since $base: bump version in plugin.json and .github/plugin/marketplace.json (now $new)"
+  fi
+else
+  echo "NOTE: skip version-bump check ($base not found)"
+fi
 
 if [ "$errors" -gt 0 ]; then
   echo "$errors error(s)"

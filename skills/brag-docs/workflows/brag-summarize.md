@@ -22,7 +22,7 @@ Gather every dated line whose date falls in the part being read, from every bloc
 
 1. **Skip work already covered**: read the entries already under each target heading (from brag-capture or earlier runs) and drop log lines whose work they already describe.
 2. **Merge** lines that tell one story — the same work across several days, a `Blocked:` line and the `Delivered:` that cleared it — into one accomplishment. Lines of the same task (same ticket, else same title), including blocks split by `Carried over`, are always one story; merge only lines dated inside the part being read — earlier lines stay with their own sprint.
-3. **Use lines by prefix**: `Delivered:` lines are the accomplishments; `Decided:` lines give the why and can be results of their own; `Blocked:` lines and notes are context only, never entries on their own; `Dropped:` lines are not entries.
+3. **Use lines by prefix**: `Delivered:` lines are the accomplishments; `Decided:` lines give the why and can be results of their own; `Blocked:` lines and notes are context only, never entries on their own — except a Misc line that says what the user did (helped a team, reviewed, fixed, presented), which may be an entry on its own (often `collaboration`); `Dropped:` lines are not entries.
 4. **Rewrite** each per **Rewrite a rough note**, in `Output language`. Keep result and evidence already on the line: `→ result → evidence`; a single `→ Y` is evidence when Y is a reference (PR, ticket, dashboard, doc), otherwise the result. Anything missing → ask **once** per entry; still missing → `(result needed)` in the result slot, `(evidence needed)` in the evidence slot.
 5. Tag a primary **category** and check **Anti-patterns**.
 
