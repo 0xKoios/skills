@@ -10,7 +10,7 @@ Needs [Node.js](https://nodejs.org/) 22.20+.
 
 ```bash
 npx skills add 0xKoios/skills -s work-log -g
-npx skills add 0xKoios/skills -s brag-docs -g
+npx skills add 0xKoios/skills -s brag-doc -g
 ```
 
 You're done when your agent lists the skill.
@@ -79,7 +79,7 @@ Your tasks and what you did on each, in one markdown file grouped by sprint. You
 - **"Where was I":** what you're on, what's waiting, what's next.
 - **Backfill:** fill in forgotten days from git, GitHub and Azure DevOps.
 
-### [`brag-docs`](skills/brag-docs/)
+### [`brag-doc`](skills/brag-doc/)
 
 A brag document (`brag.md`) of entries written as action → result → evidence, ready for a performance review.
 
@@ -88,7 +88,7 @@ A brag document (`brag.md`) of entries written as action → result → evidence
 - **`brag-backfill`:** recover a past period from memory, git, GitHub and Azure DevOps.
 - **`brag-review`:** build a review pack with STAR stories.
 
-Use either one on its own, or both: `work-log` holds what you did each day, and `brag-docs` turns each sprint of it into review-ready entries.
+Use either one on its own, or both: `work-log` holds what you did each day, and `brag-doc` turns each sprint of it into review-ready entries.
 
 ## Edit a skill
 

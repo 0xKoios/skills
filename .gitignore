@@ -1,4 +1,4 @@
-# Real config lives in ~/.config/brag-docs/config.md, never in this repo.
+# Real config lives in ~/.config/brag-doc/config.md, never in this repo.
 config.md
 *.local.md
 .DS_Store
