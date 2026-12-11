@@ -35,7 +35,7 @@ Goal: fill in days the user did not log, from the work they left behind in git, 
 ## Confirm and write
 
 1. Show the drafted lines grouped by sprint and task (sections last), each with its date and followed by its sources in parentheses, and ask whether to save them. Skipped sources were already announced; do not repeat them here. Apply edits; drop lines the user rejects.
-2. Insert each line into its block in date order among the existing lines. A missing sprint/month heading is created in **date order** (newest first) between its neighbours — never at the top of the log unless it is the newest. A new block goes in its status group (`../SKILL.md` §2); a new ticket gets its link definition.
+2. Insert each line into its block in date order among the existing lines; a line whose date already has an entry in that block joins that day group (`../SKILL.md` §2, **Day group**). A missing sprint/month heading is created in **date order** (newest first) between its neighbours — never at the top of the log unless it is the newest. A new block goes in its status group (`../SKILL.md` §2); a new ticket gets its link definition.
 3. Report in one line how many lines went to which sprints and tasks.
 
 Writing is a write like any other: if the current sprint's heading is missing, run rollover (`rollover.md`) as part of it.

@@ -3,13 +3,13 @@
   "owner": { "name": "0xKoios", "url": "https://github.com/0xKoios" },
   "metadata": {
     "description": "Skills I use for real work.",
-    "version": "0.5.2"
+    "version": "0.6.0"
   },
   "plugins": [
     {
       "name": "koios-skills",
       "description": "Work log of tasks with status, standup and backfill, plus a brag document built from it.",
-      "version": "0.5.2",
+      "version": "0.6.0",
       "source": "./"
     }
   ]
