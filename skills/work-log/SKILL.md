@@ -32,8 +32,9 @@ Goal: finish DQ checks, migrate inventory
 
 ### [4821] DQ check sales table
 Status: **Doing** · Updated: 2027-01-06
-- 2027-01-05 Delivered: null rule covers 5/5 tables → PR #24
-- 2027-01-06 Idea: dbt tests could replace the DQ DAG
+- 2027-01-05
+  - Delivered: null rule covers 5/5 tables → PR #24
+  - Idea: dbt tests could replace the DQ DAG
 - 2027-01-07 Meeting: null customer_id with CRM team (Aom, Bank)
   - Cause: CRM export runs at 02:00, new customers finish syncing at 03:30
     ```
@@ -91,11 +92,12 @@ Status: **Done**
 - **Heading:** `### <title>`, or `### [id] <title>` when it has a ticket. The task's title is the heading text after the ticket; titles are unique within a sprint.
 - **Field line**, right under the heading: fields joined by ` · `, `Status: **<word>**` first, then only the ones that apply, in this order: `Waiting on: <who or what>` and `Since: YYYY-MM-DD` (while waiting, and kept on a carried-over block as a record), `Updated: YYYY-MM-DD` (the last time the user posted an update into the ticket). Read `|` or `-` between fields too.
 - **Status words:** six fixed meanings — not started, doing, waiting, done, dropped, carried over — shown with the words in `Status words` from config (default `Next / Doing / Waiting on / Done / Dropped / Carried over`). Carried over is written `<word> → Sprint N` (or `→ YYYY-MM`). A status is read only after `Status:` and a line prefix only after a date, so a word like `Blocked` can be both.
-- **Dated lines**, oldest first, each an **entry** (below).
+- **Dated lines**, oldest first: entries, and day groups of entries (below).
 
 ### Entries
 
 - **Dated line:** `- YYYY-MM-DD <text>` with the full date. An optional prefix after the date — `Delivered:`, `Decided:`, `Blocked:`, `Idea:`, `Dropped:` or `Meeting:` — chosen from what the user said; they don't need to type one, and a prefix they did type is used once. No prefix = a plain note. A `Delivered:` line may carry `→ result → evidence`; either part may be missing (`→ PR #24` alone is evidence).
+- **Day group:** a block or section holds one dated line per day. A second entry on the same day turns that day into a group: the bare date `- YYYY-MM-DD` on its own line, then each entry of that day as a sub-bullet indented two spaces, in the order logged, with no date of its own (`- Delivered: …`); a later entry that day joins the end of the group. A day with one entry stays one line. In a group, an entry's details are indented four spaces. Older logs with repeated dates stay as they are; on the next entry for such a day, gather that day's entries into a group. Every rule about dated lines applies to each entry, and an entry's date is its own or its day group's.
 - **Verbatim:** one thing said is one entry: a single dated line, however many sentences it takes, in the user's words and language, kept *verbatim*. Separate entries only for unrelated things, or a list the user typed as a list. Only drop words addressed to you ("log this").
 - **Details:** lines indented two spaces under a dated line belong to it: sub-bullets, plain paragraphs or fenced code blocks (SQL, commands, a diagram); the dated line is the entry's title line. An entry longer than about three sentences, or with several points, gets a short title line and details: the user's first sentence as the title when it works as one; otherwise a short title of your own, written directly and quoted in the report so they can correct it. Text the user typed goes into details verbatim.
 
@@ -115,7 +117,7 @@ Two kinds of text reach the file: **dictated** (the user's own words and task ch
 | **Write dictated text directly** | Write at once, then report in one line ("Started *DQ check sales table*."). |
 | **Confirm composed text** | Show it first and ask in plain words whether to save it. Any clear agreement counts; apply their edits, then write. A short title for details is the exception: write it and quote it in the report. |
 | **Numbers from sources** | Numbers come from the user or from a source you read (commit, PR, work item); otherwise leave them out. |
-| **Append-only history** | Dated lines and their details are only added; they change or go only when the user asks. Field lines and block order change freely. |
+| **Append-only history** | Dated lines and their details are only added; they change or go only when the user asks. Regrouping a day (**Day group**) moves entries without changing their text. Field lines and block order change freely. |
 | **Current sprint only** | New lines go to the current sprint. A past sprint changes only through backfill, the carried-over status at rollover, and a rename the user asks for (applied to every block of the task, keeping each `[id]`). |
 | **Moves keep every line** | Moving a block (status change, reorder, rollover) moves the heading, field line and all dated lines with their details, to the end of its new group (not-started tasks keep their priority order; a block set to carried over stays where it is). Count its lines before and after: the same number in its new place. |
 | **Repair in place** | A fixed heading, a section heading over its lines, or a link definition missing (the file was hand-edited) → recreate it in its fixed place in the file. |
