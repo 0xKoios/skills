@@ -1,4 +1,4 @@
-# brag-docs config
+# brag-doc config
 
 Template only. Setup (`workflows/brag-setup.md`) copies this to the config path in `SKILL.md` §1 and fills it in. Leave this file blank of secrets — it ships in a public repo.
 

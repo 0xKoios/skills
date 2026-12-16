@@ -1,4 +1,4 @@
-# Brag docs
+# Brag doc
 
 Language for the living record of someone’s work impact.
 

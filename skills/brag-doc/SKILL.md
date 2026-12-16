@@ -1,5 +1,5 @@
 ---
-name: brag-docs
+name: brag-doc
 description: >-
   Brag document of impact entries (action → result → evidence). Use when the
   user wants a sprint, month or quarter of their work log summarized into brag
@@ -9,13 +9,13 @@ description: >-
 license: MIT
 ---
 
-# Brag docs
+# Brag doc
 
 Help one person keep a **Brag document**: a markdown file of accomplishments, each written as action → result → evidence, ready to read before a 1:1 or to reuse in a review or résumé.
 
 ## 1. Before anything else
 
-1. **Read config** — `~/.config/brag-docs/config.md` (Windows: `%USERPROFILE%\.config\brag-docs\config.md`). Missing → run **`brag-setup`** (`workflows/brag-setup.md`) first; never guess the brag path. Values marked `not set yet` are collected the first time a workflow needs them.
+1. **Read config** — `~/.config/brag-doc/config.md` (Windows: `%USERPROFILE%\.config\brag-doc\config.md`). Only the old `~/.config/brag-docs/config.md` exists → move it to the new path, tell the user in one line, and go on. Missing → run **`brag-setup`** (`workflows/brag-setup.md`) first; never guess the brag path. Values marked `not set yet` are collected the first time a workflow needs them.
 2. **Open the matching workflow** (table below) and follow it. Rules in §2 bind every workflow.
 
 Done when config is in hand and the workflow file is open.
@@ -53,7 +53,7 @@ Done when config is in hand and the workflow file is open.
 
 | When | Open |
 |---|---|
-| Set up brag docs; config missing; path or language changed | `workflows/brag-setup.md` |
+| Set up the brag doc; config missing; path or language changed | `workflows/brag-setup.md` |
 | Summarize a sprint or date range of the work log into **Entries** | `workflows/brag-summarize.md` |
 | Turn something the user just described into **Entries** | `workflows/brag-capture.md` |
 | Add accomplishments for a past period from memory or git/GitHub/Azure DevOps | `workflows/brag-backfill.md` |
