@@ -25,4 +25,6 @@ Write each line telegraphic: the noun and verb that carry the point, filler drop
 
 Give each clause its own line: a second clause becomes the next item or a nested item.
 
-Done when every line holds one clause and every mark does its job above.
+Keep every fact, number, caveat and link. Leave code blocks, tables, commands and quoted text as they are.
+
+Done when every fact of the source is still there, every line of prose holds one clause, and every mark does its job above.
