@@ -44,7 +44,7 @@ Done when config is in hand and the workflow file is open.
 - collaboration | Paired with infra on image build → team can run bcp → (evidence needed)
 ```
 
-- **Heading for a date** (every workflow uses this rule): if `~/.config/work-log/config.md` exists with `Sprint length (days)` and `Sprint 1 start` set, the date's sprint as `## Sprint N — YYYY-MM-DD to YYYY-MM-DD` (sprint `k` starts at `Sprint 1 start + (k − 1) × length`, ends `length − 1` days later); otherwise `## YYYY-MM`. Newest heading first, ordered by start date; new entries go at the end of their heading.
+- **Heading for a date** (every workflow uses this rule): if `~/.config/work-log/config.md` (Windows: `%USERPROFILE%\.config\work-log\config.md`) exists with `Sprint length (days)` and `Sprint 1 start` set, the date's sprint as `## Sprint N — YYYY-MM-DD to YYYY-MM-DD` (sprint `k` starts at `Sprint 1 start + (k − 1) × length`, ends `length − 1` days later); otherwise `## YYYY-MM`. A date in a `## YYYY-MM` part of the work log keeps `## YYYY-MM`. Newest heading first, ordered by start date; new entries go at the end of their heading.
 - `<!-- summarized through YYYY-MM-DD -->` sits right under a heading written by **brag-summarize**: the last log day already turned into entries.
 - Entries use the one-liner format from the evidence reference.
 - File missing at `Brag path` → create it with `# Brag Doc` on the first write.

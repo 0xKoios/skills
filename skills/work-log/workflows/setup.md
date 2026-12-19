@@ -10,13 +10,13 @@ Ask one at a time; offer the default so the user can just agree.
 
 1. **Log path** — suggest `~/work-log/work-log.md`. Show the expanded absolute path and confirm it.
 2. **Sprints** — ask the sprint length in days, the current sprint number as the team counts it, and that sprint's start date. Save `Sprint length (days)` and `Sprint 1 start` = start − (current sprint number − 1) × length, so the log's sprint numbers match the team's. Skippable: skipped → both stay `not set yet` and the log is grouped by month (`## YYYY-MM`).
-3. **Output language** — default `English`. Used for standups; log lines always stay as typed.
+3. **Output language** — default `English`. Used for standups and other text meant for other people (ticket updates); log lines always stay as typed.
 4. **Status words** — the words shown after `Status:`, for the six meanings not started / doing / waiting / done / dropped / carried over. Offer, with the default preselected:
    - Default: Next / Doing / Waiting on / Done / Dropped / Carried over
    - Jira-like: To Do / In Progress / Blocked / Done / Won't Do / Carried over
    - Azure DevOps-like: To Do / Doing / Blocked / Done / Removed / Carried over
    - GitHub-like: Todo / In Progress / Blocked / Done / Not planned / Carried over
-   - or six words of their own, in that order. A word may not contain `/` (it separates the words in config); ask again for one that does.
+   - or six words of their own, in that order. Each word is free of `/` (it separates the words in config); for a word with `/`, ask for another.
 
 ## Write
 
