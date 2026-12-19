@@ -5,7 +5,7 @@ Goal: reconstruct **Entries** for a past period, then save them through **brag-c
 ## Before work
 
 1. Read config. Missing → **brag-setup** first.
-2. **Period** — agree it explicitly ("last week", "March 2026", "Q3"). Read no source and ask no interview question until it is agreed.
+2. **Period** — agree it explicitly ("last week", "March 2026", "Q3"). Agree the period first; read sources and interview only after.
 
 ## Sources (optional)
 
