@@ -15,7 +15,16 @@ jobs:
         run: bash scripts/validate-repo.sh
       - uses: astral-sh/setup-uv@v10.4.2
       - name: Agent Skills spec (skills-ref 0.1.1)
+        # disable-model-invocation is a client extension (Claude Code, VS Code, Cursor, Zed)
+        # the spec does not list: validate a copy with only that frontmatter line removed.
         run: |
+          tmp=$(mktemp -d)
           for dir in skills/*/; do
-            uvx --from skills-ref==0.1.1 agentskills validate "$dir"
+            name=$(basename "$dir")
+            cp -R "$dir" "$tmp/$name"
+            awk 'NR==1 && /^---$/ {fm=1; print; next}
+                 fm && /^---$/ {fm=0}
+                 fm && /^disable-model-invocation: (true|false)$/ {next}
+                 {print}' "$dir/SKILL.md" > "$tmp/$name/SKILL.md"
+            uvx --from skills-ref==0.1.1 agentskills validate "$tmp/$name"
           done
