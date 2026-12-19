@@ -11,6 +11,7 @@ Needs [Node.js](https://nodejs.org/) 22.20+.
 ```bash
 npx skills add 0xKoios/skills -s work-log -g
 npx skills add 0xKoios/skills -s brag-doc -g
+npx skills add 0xKoios/skills -s scannable-writing -g
 ```
 
 You're done when your agent lists the skill.
@@ -89,6 +90,10 @@ A brag document (`brag.md`) of entries written as action → result → evidence
 - **`brag-review`:** build a review pack with STAR stories.
 
 Use either one on its own, or both: `work-log` holds what you did each day, and `brag-doc` turns each sprint of it into review-ready entries.
+
+### [`scannable-writing`](skills/scannable-writing/)
+
+Text you take in at a glance: bottom line first, one clause per line, and each mark with one job (`→` result, `Note:` caveat, `1.` steps). Runs only when you call it: `/scannable-writing` reformats your last reply, or the text you pass it.
 
 ## Edit a skill
 
