@@ -74,7 +74,7 @@ No git either? On GitHub, use **Code → Download ZIP** and copy the folder by h
 
 Your tasks and what you did on each, in one markdown file grouped by sprint. You drive it from chat and never open the file, but it reads at a glance when you do.
 
-- **Tasks:** add, start, wait, done, drop, reorder by priority. Each shows its status and its history.
+- **Tasks:** add, start, wait, done, drop, reorder by priority. Each shows its status, result, proof, feedback and history.
 - **Tickets (optional):** Azure DevOps, Jira, GitHub Issues or any tracker with a link per id. Draft an update to paste into the ticket.
 - **Standup:** yesterday, today and blockers in one request.
 - **"Where was I":** what you're on, what's waiting, what's next.
