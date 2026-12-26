@@ -28,7 +28,6 @@ Done when config and the current log are in hand.
 # Work Log
 
 ## Sprint 5 — 2027-01-05 to 2027-01-18
-Goal: finish DQ checks, migrate inventory
 
 ### [4821] DQ check sales table
 Status: **Doing** · Updated: 2027-01-06
@@ -60,7 +59,6 @@ Status: **Next**
 - 2027-01-07 dbt `--defer` reuses prod state, so no full build is needed
 
 ## Sprint 4 — 2026-12-22 to 2027-01-04
-Goal: DQ checks + start inventory
 
 ### [4821] DQ check sales table
 Status: **Carried over → Sprint 5** · Updated: 2026-12-26
@@ -83,8 +81,8 @@ Status: **Done**
 
 ### Headings and order
 
-- **Fixed headings**, written exactly as shown, in English: `# Work Log`; `## Sprint N — YYYY-MM-DD to YYYY-MM-DD` with an optional `Goal: <text>` line; task headings; and **the sections** `### Meetings`, `### Collaboration`, `### Learned`, `### Notes`.
-- **No sprints configured** (`Sprint length (days)` or `Sprint 1 start` is `not set yet`): `## YYYY-MM` replaces `## Sprint N — …`, with no `Goal:` line. Everything about sprints applies to months.
+- **Fixed headings**, written exactly as shown, in English: `# Work Log`; `## Sprint N — YYYY-MM-DD to YYYY-MM-DD`; task headings; and **the sections** `### Meetings`, `### Collaboration`, `### Learned`, `### Notes`.
+- **No sprints configured** (`Sprint length (days)` or `Sprint 1 start` is `not set yet`): `## YYYY-MM` replaces `## Sprint N — …`. Everything about sprints applies to months.
 - **Order:** newest sprint first. Inside a sprint: tasks by status — doing, waiting, not started, then done / dropped / carried over as one group — then the sections in the order above, each added with its first line. The order of not-started tasks is their priority (top first); otherwise keep the existing order. Lines in a section are kept oldest first.
 
 ### Task block
